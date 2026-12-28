@@ -1,0 +1,13 @@
+{
+  "type": "lead.created",
+  "timestamp": "2026-12-30T17:55:00Z",
+  "contact": {
+    "first_name": "No",
+    "last_name": "Id",
+    "email": "no.id@example.com"
+  },
+  "location": {
+    "id": "loc_bp_coastline",
+    "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+  }
+}

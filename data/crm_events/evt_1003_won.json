@@ -1,0 +1,27 @@
+{
+  "event_id": "evt_1003_won",
+  "type": "deal.won",
+  "timestamp": "2026-12-30T16:40:00Z",
+  "contact": {
+    "id": "c_1003",
+    "first_name": "Sam",
+    "last_name": "Patel",
+    "email": "sam.patel@example.net",
+    "phone": "+1 858-555-0103",
+    "city": "La Jolla",
+    "state": "CA",
+    "postal_code": "92037",
+    "country": "US"
+  },
+  "opportunity": {
+    "id": "opp_5003",
+    "name": "Invisalign starter",
+    "value": 2400,
+    "currency": null,
+    "pipeline": "Patients"
+  },
+  "location": {
+    "id": "loc_bp_coastline",
+    "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+  }
+}

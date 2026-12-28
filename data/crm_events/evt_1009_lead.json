@@ -1,0 +1,26 @@
+{
+  "event_id": "evt_1009_lead",
+  "type": "lead.created",
+  "timestamp": "2026-12-30T17:50:00Z",
+  "contact": {
+    "id": "c_1009",
+    "first_name": "Pat",
+    "last_name": "Gray",
+    "email": "pat.gray@example.com",
+    "phone": null,
+    "city": null,
+    "state": null,
+    "postal_code": null,
+    "country": "US"
+  },
+  "attribution": {
+    "ip": "203.0.113.90",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+    "landing_page": "https://coastline-smile.example/new-patient",
+    "pixel_event_id": "lead.c_1009.1798653000"
+  },
+  "location": {
+    "id": "loc_bp_coastline",
+    "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+  }
+}

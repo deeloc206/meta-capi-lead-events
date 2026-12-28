@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1,
+    "crm_event_id": "evt_1004_appt",
+    "payload": "{\"event_id\": \"evt_1004_appt\", \"type\": \"appointment.booked\", \"timestamp\": \"2026-12-29T16:30:00Z\", \"contact\": {\"id\": \"c_1004\", \"first_name\": \"Ana\", \"last_name\": \"Ruiz\", \"email\": \"ana.ruiz@example.com\", \"phone\": \"619.555.0104\", \"city\": \"San Diego\", \"state\": \"CA\", \"postal_code\": \"92103\", \"country\": \"US\"}, \"appointment\": {\"id\": \"apt_7004\", \"calendar\": \"New patient consult\", \"start\": \"2027-01-05T18:00:00Z\", \"status\": \"booked\", \"source\": \"manual\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+    "stage": "graph",
+    "error": "HTTP 429 code 4: Application request limit reached",
+    "attempts": 2,
+    "created_at": "2026-12-30T18:03:30Z",
+    "last_try_at": "2026-12-30T18:28:30Z",
+    "resolved_at": "2026-12-30T18:28:30Z"
+  },
+  {
+    "id": 2,
+    "crm_event_id": "evt_1006_lead",
+    "payload": "{\"event_id\": \"evt_1006_lead\", \"type\": \"lead.created\", \"timestamp\": \"2026-12-20T10:00:00Z\", \"contact\": {\"id\": \"c_1006\", \"first_name\": \"Kim\", \"last_name\": \"Lee\", \"email\": \"kim.lee@example.com\", \"phone\": null, \"city\": null, \"state\": null, \"postal_code\": null, \"country\": \"US\"}, \"form\": \"Newsletter import\", \"attribution\": {\"landing_page\": \"https://coastline-smile.example/offer/whitening\", \"utm_source\": \"newsletter\", \"utm_medium\": \"email\", \"utm_campaign\": \"dec_news\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+    "stage": "validate",
+    "error": "event_time is 10 days old; Meta rejects events older than 7 days; website events need client_user_agent",
+    "attempts": 2,
+    "created_at": "2026-12-30T18:04:30Z",
+    "last_try_at": "2026-12-30T18:28:30Z",
+    "resolved_at": null
+  },
+  {
+    "id": 3,
+    "crm_event_id": "evt_1007_lead",
+    "payload": "{\"event_id\": \"evt_1007_lead\", \"type\": \"lead.created\", \"timestamp\": \"2026-12-30T12:30:00Z\", \"contact\": {\"id\": \"c_1007\", \"first_name\": \"Dana\", \"last_name\": \"Brooks\", \"email\": \"dana.brooks@example.com\", \"phone\": \"6195550107\", \"city\": \"El Cajon\", \"state\": \"CA\", \"postal_code\": \"92020\", \"country\": \"US\"}, \"form\": \"Whitening offer form\", \"attribution\": {\"fbclid\": \"IwAR1demoDanaBrooks\", \"landing_at\": \"2026-12-30T12:25:00Z\", \"fbp\": \"fb.1.1798633500000.1212121212\", \"ip\": \"198.51.100.70\", \"user_agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\", \"landing_page\": \"https://coastline-smile.example/offer/whitening\", \"pixel_event_id\": \"lead.c_1007.1798633800\", \"utm_source\": \"facebook\", \"utm_medium\": \"paid_social\", \"utm_campaign\": \"dec_whitening\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+    "stage": "graph",
+    "error": "HTTP 400 code 190: Error validating access token: Session has expired",
+    "attempts": 2,
+    "created_at": "2026-12-30T18:05:00Z",
+    "last_try_at": "2026-12-30T18:28:30Z",
+    "resolved_at": "2026-12-30T18:28:30Z"
+  },
+  {
+    "id": 4,
+    "crm_event_id": "evt_1003_won",
+    "payload": "{\"event_id\": \"evt_1003_won\", \"type\": \"deal.won\", \"timestamp\": \"2026-12-30T16:40:00Z\", \"contact\": {\"id\": \"c_1003\", \"first_name\": \"Sam\", \"last_name\": \"Patel\", \"email\": \"sam.patel@example.net\", \"phone\": \"+1 858-555-0103\", \"city\": \"La Jolla\", \"state\": \"CA\", \"postal_code\": \"92037\", \"country\": \"US\"}, \"opportunity\": {\"id\": \"opp_5003\", \"name\": \"Invisalign starter\", \"value\": 2400, \"currency\": null, \"pipeline\": \"Patients\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+    "stage": "validate",
+    "error": "Purchase requires custom_data.currency",
+    "attempts": 2,
+    "created_at": "2026-12-30T18:07:00Z",
+    "last_try_at": "2026-12-30T18:28:30Z",
+    "resolved_at": null
+  }
+]

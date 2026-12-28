@@ -1,0 +1,29 @@
+{
+  "event_id": "evt_1008_lead",
+  "type": "lead.created",
+  "timestamp": "2026-12-29T09:00:00Z",
+  "contact": {
+    "id": "c_1008",
+    "first_name": "Chris",
+    "last_name": "Young",
+    "email": "chris.young@example.com",
+    "phone": null,
+    "city": "Santee",
+    "state": "CA",
+    "postal_code": "92071",
+    "country": "US"
+  },
+  "form": "New patient form",
+  "attribution": {
+    "ip": "203.0.113.80",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+    "landing_page": "https://coastline-smile.example/new-patient",
+    "pixel_event_id": "lead.c_1008.1798536000",
+    "utm_source": "google",
+    "utm_medium": "organic"
+  },
+  "location": {
+    "id": "loc_bp_coastline",
+    "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+  }
+}

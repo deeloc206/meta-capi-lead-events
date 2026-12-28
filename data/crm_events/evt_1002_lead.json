@@ -1,0 +1,31 @@
+{
+  "event_id": "evt_1002_lead",
+  "type": "lead.created",
+  "timestamp": "2026-12-28T15:20:30Z",
+  "contact": {
+    "id": "c_1002",
+    "first_name": "Maria",
+    "last_name": "Chen",
+    "email": "maria.chen@example.org",
+    "phone": null,
+    "city": "Chula Vista",
+    "state": "CA",
+    "postal_code": "91910",
+    "country": "US"
+  },
+  "form": "Whitening offer form",
+  "attribution": {
+    "fbp": "fb.1.1798470600000.9988776655",
+    "ip": "198.51.100.22",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+    "landing_page": "https://coastline-smile.example/offer/whitening",
+    "pixel_event_id": "lead.c_1002.1798471230",
+    "utm_source": "instagram",
+    "utm_medium": "social",
+    "utm_campaign": "profile_link"
+  },
+  "location": {
+    "id": "loc_bp_coastline",
+    "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+  }
+}

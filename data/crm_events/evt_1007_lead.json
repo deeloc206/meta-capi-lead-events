@@ -1,0 +1,33 @@
+{
+  "event_id": "evt_1007_lead",
+  "type": "lead.created",
+  "timestamp": "2026-12-30T12:30:00Z",
+  "contact": {
+    "id": "c_1007",
+    "first_name": "Dana",
+    "last_name": "Brooks",
+    "email": "dana.brooks@example.com",
+    "phone": "6195550107",
+    "city": "El Cajon",
+    "state": "CA",
+    "postal_code": "92020",
+    "country": "US"
+  },
+  "form": "Whitening offer form",
+  "attribution": {
+    "fbclid": "IwAR1demoDanaBrooks",
+    "landing_at": "2026-12-30T12:25:00Z",
+    "fbp": "fb.1.1798633500000.1212121212",
+    "ip": "198.51.100.70",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+    "landing_page": "https://coastline-smile.example/offer/whitening",
+    "pixel_event_id": "lead.c_1007.1798633800",
+    "utm_source": "facebook",
+    "utm_medium": "paid_social",
+    "utm_campaign": "dec_whitening"
+  },
+  "location": {
+    "id": "loc_bp_coastline",
+    "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+  }
+}

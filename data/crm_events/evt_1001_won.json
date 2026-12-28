@@ -1,0 +1,27 @@
+{
+  "event_id": "evt_1001_won",
+  "type": "deal.won",
+  "timestamp": "2026-12-29T22:15:00Z",
+  "contact": {
+    "id": "c_1001",
+    "first_name": " John ",
+    "last_name": "Doe",
+    "email": " John.Doe@Example.com ",
+    "phone": "(619) 555-0101",
+    "city": "San Diego",
+    "state": "CA",
+    "postal_code": "92101-1234",
+    "country": "US"
+  },
+  "opportunity": {
+    "id": "opp_5001",
+    "name": "Whitening + cleaning package",
+    "value": 1800,
+    "currency": "usd",
+    "pipeline": "Patients"
+  },
+  "location": {
+    "id": "loc_bp_coastline",
+    "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+  }
+}

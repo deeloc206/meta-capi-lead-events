@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta CAPI Lead Events · event inspector and webhook doctor</title>
+<meta name="description" content="CRM webhooks (lead, booked, won) become hashed Meta Conversions API events with a match score; failures go to a dead-letter queue and a webhook doctor explains every broken delivery.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#0c0f13);--ink:light-dark(#0f172a,#e8ecf1);--mute:light-dark(#5b6576,#98a2b3);--card:light-dark(#ffffff,#151a21);--line:light-dark(#e3e7ed,#262d37);--soft:light-dark(#f1f4f8,#1c222b);--acc:#1d4ed8;--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#b91c1c,#f87171);--warn:light-dark(#a16207,#facc15)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{border-bottom:1px solid var(--line);background:var(--card)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:600;text-decoration:none;display:flex;gap:10px;align-items:center}
+.brand i{width:28px;height:28px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.links{display:flex;gap:6px;flex-wrap:wrap}.links a{font-size:14px;text-decoration:none;color:var(--mute);padding:8px 10px;border-radius:8px}.links a:hover{background:var(--soft);color:var(--ink)}
+.links a.gh{color:var(--ink);border:1px solid var(--line)}
+.hero{padding-top:44px;padding-bottom:18px}
+.eyebrow{font-size:13px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+.hero h1{font-size:clamp(30px,4.6vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;max-width:24ch}
+.hero p.lede{font-size:18px;color:var(--mute);max-width:64ch;margin:0 0 18px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.flow li{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.flow li b{color:var(--acc);margin-right:6px}
+main.wrap{padding-bottom:24px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;padding:22px 0 10px}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.feat b{display:block;margin-bottom:4px}.feat p{margin:0;color:var(--mute);font-size:15px}
+footer{border-top:1px solid var(--line);margin-top:28px}
+footer .wrap{padding:18px 20px 36px;font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:inherit}
+button,input,select{font:inherit;color:var(--ink)}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 12px;min-height:44px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+input{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;min-height:40px;width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:18px}
+h2{font-size:24px;line-height:1.15;margin:0 0 4px;font-weight:600}
+h3{font-size:15px;margin:14px 0 6px;font-weight:600}h3:first-child{margin-top:0}
+.mute{color:var(--mute)}.small{font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+@media(max-width:960px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.cols2{grid-template-columns:minmax(0,1fr)}}
+pre.code{background:#0f1115;color:#e6e8eb;padding:10px;border-radius:8px;font:12px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;margin:0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--mute)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.h{font:11.5px/1.4 ui-monospace,Menlo,monospace;color:var(--mute);overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.tag.bad{background:light-dark(#fee2e2,#3b1212);color:var(--bad);border-color:transparent}
+.tag.warn{background:light-dark(#fef3c7,#3a2e0b);color:var(--warn);border-color:transparent}
+.tag.ok{background:light-dark(#dcfce7,#0f2e1a);color:var(--ok);border-color:transparent}
+#pick{display:flex;gap:6px;flex-wrap:wrap}
+#pick button{font-size:13px;padding:6px 10px;min-height:38px;display:grid;text-align:left;gap:2px}
+#pick button span{font-size:11px;color:var(--mute)}#pick button.sel{border-color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc)}
+.gauge{display:flex;align-items:baseline;gap:10px}.gauge b{font-size:34px;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:9px;background:var(--soft);overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;background:var(--acc)}
+ul.plain{list-style:none;padding:0;margin:6px 0;font-size:14px}ul.plain li{padding:4px 0;border-bottom:1px solid var(--line)}
+.try{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.try label{font-size:13px;color:var(--mute);display:grid;gap:3px}
+#doctor td:nth-child(5){min-width:180px}#doctor td:last-child{min-width:280px}
+.live{border:2px solid var(--acc)}
+.live .eyebrow{margin:0 0 4px}
+textarea{font:12.5px/1.45 ui-monospace,Menlo,monospace;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%;min-height:260px;resize:vertical}
+textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;max-width:100%}
+.lv-notice{margin:10px 0;padding:8px 12px;border-radius:10px;font-size:14px;background:light-dark(#fef3c7,#3a2e0b);color:var(--warn)}
+.lv-who{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:12px}
+.lv-who div{border-radius:10px;padding:10px 12px;font-size:13.5px;background:var(--soft)}.lv-who b{display:block;font-size:13px}
+details summary{cursor:pointer;font-size:13px;color:var(--mute);margin-top:8px}
+</style>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="./"><i>C</i>Meta CAPI Lead Events</a><nav class="links" aria-label="Other demos"><a href="https://deeloc206.github.io/ai-lead-triage/">AI Lead Triage</a><a href="https://deeloc206.github.io/freight-ops-ai/">Freight Ops AI</a><a class="gh" href="https://github.com/deeloc206/meta-capi-lead-events">View code on GitHub</a></nav></div></div>
+<div class="wrap hero"><p class="eyebrow">CRM automation · Meta Conversions API</p><h1>Every lead, booking and sale sent back to Meta, hashed, matched and checked</h1><p class="lede">CRM webhooks become server-side Lead, Schedule and Purchase events with properly normalized, SHA-256 hashed customer data and a match score that says what is missing. Broken deliveries land in a dead-letter queue, and a webhook doctor tells you in plain English what broke and how to fix it.</p><p class="for"><b>For:</b> performance agencies and in-house teams running GoHighLevel (or HubSpot) funnels with Meta ads, who need the feedback loop to work and be fixable fast</p><ol class="flow"><li><b>1</b>CRM webhook</li><li><b>2</b>Signature + dedupe</li><li><b>3</b>Normalize + hash</li><li><b>4</b>Validate + match score</li><li><b>5</b>Graph API, or dead-letter + replay</li></ol><section class="guide" id="guide" aria-label="Guided demo"></section></div>
+<main class="wrap">
+<div class="feat"><div><b>Hashing done right</b><p>Email trimmed and lowercased, phones with country code, names and cities letters only, US zip to 5 digits, then SHA-256. Click IDs and IP are passed as is.</p></div><div><b>One event, counted once</b><p>event_id shared with the browser pixel for Meta's dedup; CRM retries are caught by event id in SQLite.</p></div><div><b>Nothing silently lost</b><p>Rate limits, expired tokens and invalid events go to a dead-letter queue with the reason; one command replays them.</p></div><div><b>Webhook doctor</b><p>Wrong content type, bad signature, missing fields, retries, 429s, expired tokens, SMS registration: each with the fix.</p></div></div>
+
+<section class="card live" id="s-live" aria-labelledby="h-live">
+  <p class="eyebrow">Try it with your own data</p>
+  <h2 id="h-live">Paste any CRM or webhook payload</h2>
+  <p class="mute small" style="margin:0 0 10px">GoHighLevel, HubSpot, a form tool, Zapier or your own webhook: paste the JSON body. Before anything is sent, your browser replaces every email, phone, name, address, IP, user agent and click ID with a typed placeholder such as <code>"&lt;email&gt;"</code>; the preview on the right is exactly what Claude sees. The CAPI event is then built here from your original values, normalized and SHA-256 hashed in the browser. Nothing is sent to Meta. <span id="lv-mode"></span></p>
+  <div class="row" style="margin-bottom:8px"><select id="lv-ex" aria-label="Example payload"></select><button id="lv-example" type="button">Fill with an example</button></div>
+  <div class="cols2">
+    <div><label class="small mute" for="lv-in">Your payload (stays in this browser)</label><textarea id="lv-in" spellcheck="false" placeholder='{"type": "lead.created", "contact": {"email": "...", "phone": "..."}}'></textarea>
+      <div class="row" style="justify-content:space-between;margin-top:6px"><button class="pri" id="lv-run" type="button">Map and build the CAPI event</button><span class="small mute" id="lv-count"></span></div></div>
+    <div><h3 style="margin-top:0">Sent to Claude (personal values replaced)</h3><p class="small" id="lv-red-sum" style="margin:0 0 6px"></p><pre class="code" id="lv-sent" style="max-height:300px"></pre></div>
+  </div>
+  <div id="lv-notice" aria-live="polite"></div>
+  <div id="lv-map" aria-live="polite" style="margin-top:10px"></div>
+  <div id="lv-out" aria-live="polite"></div>
+  <details><summary>Show JSON (mapping + built event)</summary><pre class="code" id="lv-json"></pre></details>
+  <div class="lv-who"><div><b>Code (in your browser)</b>redaction before sending, path list, the event built from your real values, email / phone / name / address normalization and SHA-256, ms-to-seconds, text-to-number, fbc from fbclid, the validator and the match score, the Graph API request.</div><div><b>Claude (via the demo's AI gateway, task capi-map-payload)</b>reading the redacted payload: which Meta event it is, which path holds which CAPI field, what is missing and what looks wrong. Offline: key-name rules.</div></div>
+</section>
+
+<section class="card" id="s-insp">
+  <h2>1 · Event inspector</h2><p class="mute small" style="margin:0 0 10px">Brightpath Media (fictional) for its client Coastline Smile Studio (fictional). Pick a CRM event to follow it through.</p>
+  <div id="pick"></div>
+  <div class="cols3">
+    <div><h3>Raw CRM webhook</h3><pre class="code" id="raw"></pre></div>
+    <div><h3>Normalized, then hashed</h3><div class="scroll" id="norm"></div><h3>CAPI request body</h3><pre class="code" id="capi" style="max-height:260px"></pre></div>
+    <div id="val"></div>
+  </div>
+</section>
+
+<section class="card" id="s-try">
+  <h2>Try your own contact</h2><p class="mute small" style="margin:0 0 10px">Normalized and hashed in your browser with the same rules. Nothing is sent anywhere.</p>
+  <div class="try">
+    <label>Email<input id="t-em" value="  Jane.Smith@Example.COM "></label><label>Phone<input id="t-ph" value="(858) 555-0199"></label>
+    <label>First name<input id="t-fn" value="Jane"></label><label>Last name<input id="t-ln" value="O'Neil-Smith"></label>
+    <label>City<input id="t-ct" value="San Diego"></label><label>State<input id="t-st" value="California"></label><label>Zip<input id="t-zp" value="92101-4410"></label>
+  </div>
+  <div class="scroll" id="t-out" style="margin-top:10px"></div>
+</section>
+
+<section class="card" id="s-dlq">
+  <div class="row" style="justify-content:space-between"><div><h2>2 · Deliveries and the dead-letter queue</h2><p class="mute small" style="margin:0">17 webhooks sent over HTTP to the real receiver during the run. Meta calls ran in DRY_RUN; two failed on cue.</p></div><button class="pri" id="replay">Replay dead letters</button></div>
+  <div class="cols2" style="margin-top:12px"><div class="scroll" id="deliv"></div><div id="dlq"></div></div>
+</section>
+
+<section class="card" id="s-doc">
+  <div class="row" style="justify-content:space-between"><div><h2>3 · Webhook doctor</h2><p class="mute small" style="margin:0">This run's delivery log plus a week of CRM webhook and SMS history. Each failure gets a diagnosis and a fix.</p></div><label class="small row" style="gap:6px"><input type="checkbox" id="only-bad" checked style="width:auto;min-height:0"> Problems only</label></div>
+  <div class="scroll" style="margin-top:10px"><table id="doctor"></table></div>
+  <h3>Slack alert</h3><pre class="code" id="slack"></pre>
+</section>
+
+<section class="card" id="s-attr">
+  <h2>4 · Attribution: first touch vs last touch</h2><p class="mute small" style="margin:0 0 10px">Web sessions (UTMs, fbclid, gclid) joined to leads, bookings and won deals. The same revenue, credited two ways.</p>
+  <div class="cols2"><div id="ft"></div><div id="lt"></div></div>
+  <h3>Per contact</h3><div class="scroll" id="contacts"></div>
+</section>
+
+<section class="ba" aria-label="Before and after"><div class="before"><p class="sec-h">Today</p><h2>Without it</h2><ul><li>Only the browser pixel reports leads; ad blockers and iOS hide many of them</li><li>Booked calls and closed deals never reach Meta, so it optimizes for form fills</li><li>Raw or badly normalized data gives a low match quality nobody can explain</li><li>A webhook breaks on Friday and nobody notices until Monday's numbers</li></ul></div><div class="after"><p class="sec-h">With this automation</p><h2>With it</h2><ul><li>Lead, Schedule and Purchase go server-side within seconds, deduplicated with the pixel</li><li>Every event shows its match score and which key would raise it</li><li>Failures are parked with the reason and replayed with one command</li><li>The doctor and a Slack alert point at the exact fix</li></ul></div></section>
+
+<section class="how"><p class="sec-h">Setup</p><h2>How it would work at your agency</h2><p>One receiver per agency, one mapping per client sub-account.</p><ol><li><b><i>1</i>Your CRM</b><span>Add a Custom Webhook action to the GoHighLevel workflows for new lead, appointment booked and opportunity won, with the shared secret header.</span></li><li><b><i>2</i>Your funnels</b><span>Hidden fields capture fbclid, _fbp, the page URL, user agent and the pixel's event ID, so browser and server events match and dedupe.</span></li><li><b><i>3</i>Your Meta access</b><span>A System User token with access to each client's dataset (pixel); start with test_event_code and Events Manager's Test Events.</span></li><li><b><i>4</i>Watch and fix</b><span>Slack alerts from the doctor, a daily dead-letter replay, and the attribution report next to the ad spend in the sales dashboard.</span></li></ol><p class="need"><b>You will need:</b> GoHighLevel (agency or sub-account) admin, Meta Business Manager admin for the datasets, a host for the receiver (or n8n), Slack, and a Supabase/Postgres database if the dashboard should read the events.</p></section>
+</main>
+<footer><div class="wrap"><span>Demo project with sample data: the agency, its client, the contacts (555-01xx phones), IPs, click IDs and the pixel ID are made up. The page shows the real output of <code>python3 -m capi.demo</code>; Meta Graph API calls ran in DRY_RUN (request bodies written to out/outbox.jsonl, nothing sent). The match score is this repo's own approximation, not Meta's Event Match Quality formula.</span><span>Built by Alexandr B.</span></div></footer>
+<script src="site/data.js"></script>
+<script src="engine.js"></script>
+<script src="live-config.js"></script>
+<script src="live.js"></script>
+<script src="live-capi.js"></script>
+<script src="app.js"></script>
+<script src="live-panel.js"></script>
+<script>
+window.GUIDE = {
+ intro: "Follow a funnel lead from the CRM webhook to a hashed Meta event, see what breaks, replay it, and see who gets credit for the sale.",
+ end: "That is the whole flow. Now paste a webhook payload of your own at the top, or type a contact into the hashing box.",
+ yours: "#t-em",
+ reset: async h => { h.click('#reset-all'); },
+ steps: [
+  { title: "A lead comes in from the funnel", doing: "Following evt_1001_lead\u2026", run: async h => { h.click('#pick button[data-id="evt_1001_lead"]'); await h.sleep(300); }, show: '#s-insp', note: "\" John.Doe@Example.com \" became john.doe@example.com before hashing; fbc was built from the fbclid; match score 10/10." },
+  { title: "A phone-only lead with accents", doing: "Following evt_1005_lead\u2026", run: async h => { h.click('#pick button[data-id="evt_1005_lead"]'); await h.sleep(300); }, show: '#val', note: "José Álvarez-Ortiz becomes josé / álvarezortiz, the phone gets its country code. No email, so the score says exactly what to add." },
+  { title: "A sale with no currency", doing: "Following evt_1003_won\u2026", run: async h => { h.click('#pick button[data-id="evt_1003_won"]'); await h.sleep(300); }, show: '#val', note: "Purchase needs value and currency, so it was not sent: it waits in the dead-letter queue with the reason." },
+  { title: "Replay the dead-letter queue", doing: "Replaying\u2026", run: async h => { h.click('#replay'); await h.sleep(400); }, show: '#dlq', note: "The rate-limited Schedule and the expired-token Lead went through after the fix. The invalid Purchase and the 10-day-old lead stay parked." },
+  { title: "Diagnose broken deliveries", doing: "Reading the delivery log\u2026", run: async h => { await h.sleep(200); }, show: '#s-doc', note: "Wrong content type, tampered signature, missing contact id, CRM retries, a 429, an expired token and an unregistered SMS number, each with its fix." },
+  { title: "Who gets credit for the revenue?", doing: "Joining sessions to deals\u2026", run: async h => { await h.sleep(200); }, show: '#s-attr', note: "Sam first came from a Meta ad and last from a Google brand search: $2,400 moves between channels depending on the model." },
+  { title: "Try a payload of your own", doing: "Loading a HubSpot-style deal\u2026", run: async h => { h.click('#lv-example'); await h.sleep(300); h.click('#lv-run'); await h.until(() => document.querySelector('#lv-graph')); await h.sleep(200); }, show: '#s-live', note: "Personal values were replaced before anything left the page. The deal became a Purchase: milliseconds turned into seconds, \"4,250.00\" into 4250, the fbclid into fbc, every contact field hashed. The validator warns there is no event_id for dedup." }
+ ]
+};
+</script>
+<script src="guide.js"></script>
+</body>
+</html>

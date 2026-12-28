@@ -1,0 +1,8 @@
+{
+  "agency": "Brightpath Media (fictional)",
+  "client": "Coastline Smile Studio (fictional)",
+  "pixel_id": "000111222333444",
+  "test_event_code": "TEST48213",
+  "webhook_secret": "demo-secret-not-a-real-key",
+  "now": "2026-12-30T18:00:00Z"
+}

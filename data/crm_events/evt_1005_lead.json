@@ -1,0 +1,32 @@
+{
+  "event_id": "evt_1005_lead",
+  "type": "lead.created",
+  "timestamp": "2026-12-30T17:45:00Z",
+  "contact": {
+    "id": "c_1005",
+    "first_name": "José",
+    "last_name": "Álvarez-Ortiz",
+    "email": null,
+    "phone": "+1 (760) 555-0105",
+    "city": "Oceanside",
+    "state": "California",
+    "postal_code": "92054",
+    "country": "US"
+  },
+  "form": "New patient form",
+  "attribution": {
+    "fbclid": "IwAR1demoJoseAlvarez",
+    "landing_at": "2026-12-30T17:40:00Z",
+    "ip": "203.0.113.55",
+    "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1",
+    "landing_page": "https://coastline-smile.example/new-patient",
+    "pixel_event_id": "lead.c_1005.1798652700",
+    "utm_source": "facebook",
+    "utm_medium": "paid_social",
+    "utm_campaign": "new_patient_offer"
+  },
+  "location": {
+    "id": "loc_bp_coastline",
+    "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+  }
+}

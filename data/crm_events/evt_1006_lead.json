@@ -1,0 +1,27 @@
+{
+  "event_id": "evt_1006_lead",
+  "type": "lead.created",
+  "timestamp": "2026-12-20T10:00:00Z",
+  "contact": {
+    "id": "c_1006",
+    "first_name": "Kim",
+    "last_name": "Lee",
+    "email": "kim.lee@example.com",
+    "phone": null,
+    "city": null,
+    "state": null,
+    "postal_code": null,
+    "country": "US"
+  },
+  "form": "Newsletter import",
+  "attribution": {
+    "landing_page": "https://coastline-smile.example/offer/whitening",
+    "utm_source": "newsletter",
+    "utm_medium": "email",
+    "utm_campaign": "dec_news"
+  },
+  "location": {
+    "id": "loc_bp_coastline",
+    "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+  }
+}

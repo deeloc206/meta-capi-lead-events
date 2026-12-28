@@ -1,0 +1,2787 @@
+{
+  "now": "2026-12-30T18:00:00Z",
+  "agency": "Brightpath Media (fictional)",
+  "client": "Coastline Smile Studio (fictional)",
+  "pixel_id": "000111222333444",
+  "graph_url": "https://graph.facebook.com/v22.0/000111222333444/events",
+  "dry_run": true,
+  "deliveries": [
+    {
+      "event": "evt_1001_lead",
+      "attempt": 1,
+      "note": null,
+      "http_status": 200,
+      "result": "sent",
+      "detail": null
+    },
+    {
+      "event": "evt_1001_appt",
+      "attempt": 1,
+      "note": null,
+      "http_status": 200,
+      "result": "sent",
+      "detail": null
+    },
+    {
+      "event": "evt_1002_lead",
+      "attempt": 1,
+      "note": null,
+      "http_status": 200,
+      "result": "sent",
+      "detail": null
+    },
+    {
+      "event": "evt_1002_lead",
+      "attempt": 2,
+      "note": "CRM retried after a slow answer",
+      "http_status": 200,
+      "result": "duplicate",
+      "detail": null
+    },
+    {
+      "event": "evt_1003_lead",
+      "attempt": 1,
+      "note": null,
+      "http_status": 200,
+      "result": "sent",
+      "detail": null
+    },
+    {
+      "event": "evt_1004_lead",
+      "attempt": 1,
+      "note": null,
+      "http_status": 200,
+      "result": "sent",
+      "detail": null
+    },
+    {
+      "event": "evt_1004_appt",
+      "attempt": 1,
+      "note": null,
+      "http_status": 202,
+      "result": "dead_lettered",
+      "detail": "HTTP 429 code 4: Application request limit reached"
+    },
+    {
+      "event": "evt_1005_lead",
+      "attempt": 1,
+      "note": null,
+      "http_status": 200,
+      "result": "sent",
+      "detail": null
+    },
+    {
+      "event": "evt_1006_lead",
+      "attempt": 1,
+      "note": "contact imported late from a CSV",
+      "http_status": 202,
+      "result": "dead_lettered",
+      "detail": "event_time is 10 days old; Meta rejects events older than 7 days; website events need client_user_agent"
+    },
+    {
+      "event": "evt_1007_lead",
+      "attempt": 1,
+      "note": null,
+      "http_status": 202,
+      "result": "dead_lettered",
+      "detail": "HTTP 400 code 190: Error validating access token: Session has expired"
+    },
+    {
+      "event": "evt_1008_lead",
+      "attempt": 1,
+      "note": null,
+      "http_status": 200,
+      "result": "sent",
+      "detail": null
+    },
+    {
+      "event": "evt_1008_appt",
+      "attempt": 1,
+      "note": null,
+      "http_status": 200,
+      "result": "ignored",
+      "detail": null
+    },
+    {
+      "event": "evt_1001_won",
+      "attempt": 1,
+      "note": null,
+      "http_status": 200,
+      "result": "sent",
+      "detail": null
+    },
+    {
+      "event": "evt_1003_won",
+      "attempt": 1,
+      "note": null,
+      "http_status": 202,
+      "result": "dead_lettered",
+      "detail": "Purchase requires custom_data.currency"
+    },
+    {
+      "event": "evt_1009_lead",
+      "attempt": 1,
+      "note": "body changed after signing",
+      "http_status": 401,
+      "result": "bad_signature",
+      "detail": "HMAC does not match the body"
+    },
+    {
+      "event": "evt_1010_lead",
+      "attempt": 1,
+      "note": "webhook action set to form data",
+      "http_status": 415,
+      "result": "unsupported_media_type",
+      "detail": "Content-Type must be application/json, got 'application/x-www-form-urlencoded'"
+    },
+    {
+      "event": "evt_1011_lead",
+      "attempt": 1,
+      "note": "workflow copied to a new sub-account, contact id not mapped",
+      "http_status": 422,
+      "result": "missing_fields",
+      "detail": [
+        "event_id",
+        "contact.id"
+      ]
+    }
+  ],
+  "dead_letter_before_replay": [
+    {
+      "id": 1,
+      "crm_event_id": "evt_1004_appt",
+      "payload": "{\"event_id\": \"evt_1004_appt\", \"type\": \"appointment.booked\", \"timestamp\": \"2026-12-29T16:30:00Z\", \"contact\": {\"id\": \"c_1004\", \"first_name\": \"Ana\", \"last_name\": \"Ruiz\", \"email\": \"ana.ruiz@example.com\", \"phone\": \"619.555.0104\", \"city\": \"San Diego\", \"state\": \"CA\", \"postal_code\": \"92103\", \"country\": \"US\"}, \"appointment\": {\"id\": \"apt_7004\", \"calendar\": \"New patient consult\", \"start\": \"2027-01-05T18:00:00Z\", \"status\": \"booked\", \"source\": \"manual\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+      "stage": "graph",
+      "error": "HTTP 429 code 4: Application request limit reached",
+      "attempts": 1,
+      "created_at": "2026-12-30T18:03:30Z",
+      "last_try_at": "2026-12-30T18:03:30Z",
+      "resolved_at": null
+    },
+    {
+      "id": 2,
+      "crm_event_id": "evt_1006_lead",
+      "payload": "{\"event_id\": \"evt_1006_lead\", \"type\": \"lead.created\", \"timestamp\": \"2026-12-20T10:00:00Z\", \"contact\": {\"id\": \"c_1006\", \"first_name\": \"Kim\", \"last_name\": \"Lee\", \"email\": \"kim.lee@example.com\", \"phone\": null, \"city\": null, \"state\": null, \"postal_code\": null, \"country\": \"US\"}, \"form\": \"Newsletter import\", \"attribution\": {\"landing_page\": \"https://coastline-smile.example/offer/whitening\", \"utm_source\": \"newsletter\", \"utm_medium\": \"email\", \"utm_campaign\": \"dec_news\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+      "stage": "validate",
+      "error": "event_time is 10 days old; Meta rejects events older than 7 days; website events need client_user_agent",
+      "attempts": 1,
+      "created_at": "2026-12-30T18:04:30Z",
+      "last_try_at": "2026-12-30T18:04:30Z",
+      "resolved_at": null
+    },
+    {
+      "id": 3,
+      "crm_event_id": "evt_1007_lead",
+      "payload": "{\"event_id\": \"evt_1007_lead\", \"type\": \"lead.created\", \"timestamp\": \"2026-12-30T12:30:00Z\", \"contact\": {\"id\": \"c_1007\", \"first_name\": \"Dana\", \"last_name\": \"Brooks\", \"email\": \"dana.brooks@example.com\", \"phone\": \"6195550107\", \"city\": \"El Cajon\", \"state\": \"CA\", \"postal_code\": \"92020\", \"country\": \"US\"}, \"form\": \"Whitening offer form\", \"attribution\": {\"fbclid\": \"IwAR1demoDanaBrooks\", \"landing_at\": \"2026-12-30T12:25:00Z\", \"fbp\": \"fb.1.1798633500000.1212121212\", \"ip\": \"198.51.100.70\", \"user_agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\", \"landing_page\": \"https://coastline-smile.example/offer/whitening\", \"pixel_event_id\": \"lead.c_1007.1798633800\", \"utm_source\": \"facebook\", \"utm_medium\": \"paid_social\", \"utm_campaign\": \"dec_whitening\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+      "stage": "graph",
+      "error": "HTTP 400 code 190: Error validating access token: Session has expired",
+      "attempts": 1,
+      "created_at": "2026-12-30T18:05:00Z",
+      "last_try_at": "2026-12-30T18:05:00Z",
+      "resolved_at": null
+    },
+    {
+      "id": 4,
+      "crm_event_id": "evt_1003_won",
+      "payload": "{\"event_id\": \"evt_1003_won\", \"type\": \"deal.won\", \"timestamp\": \"2026-12-30T16:40:00Z\", \"contact\": {\"id\": \"c_1003\", \"first_name\": \"Sam\", \"last_name\": \"Patel\", \"email\": \"sam.patel@example.net\", \"phone\": \"+1 858-555-0103\", \"city\": \"La Jolla\", \"state\": \"CA\", \"postal_code\": \"92037\", \"country\": \"US\"}, \"opportunity\": {\"id\": \"opp_5003\", \"name\": \"Invisalign starter\", \"value\": 2400, \"currency\": null, \"pipeline\": \"Patients\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+      "stage": "validate",
+      "error": "Purchase requires custom_data.currency",
+      "attempts": 1,
+      "created_at": "2026-12-30T18:07:00Z",
+      "last_try_at": "2026-12-30T18:07:00Z",
+      "resolved_at": null
+    }
+  ],
+  "replay": [
+    {
+      "dead_letter_id": 1,
+      "crm_event_id": "evt_1004_appt",
+      "result": "sent",
+      "error": null
+    },
+    {
+      "dead_letter_id": 2,
+      "crm_event_id": "evt_1006_lead",
+      "result": "dead_lettered",
+      "error": "event_time is 10 days old; Meta rejects events older than 7 days; website events need client_user_agent"
+    },
+    {
+      "dead_letter_id": 3,
+      "crm_event_id": "evt_1007_lead",
+      "result": "sent",
+      "error": null
+    },
+    {
+      "dead_letter_id": 4,
+      "crm_event_id": "evt_1003_won",
+      "result": "dead_lettered",
+      "error": "Purchase requires custom_data.currency"
+    }
+  ],
+  "dead_letter_after_replay": [
+    {
+      "id": 2,
+      "crm_event_id": "evt_1006_lead",
+      "payload": "{\"event_id\": \"evt_1006_lead\", \"type\": \"lead.created\", \"timestamp\": \"2026-12-20T10:00:00Z\", \"contact\": {\"id\": \"c_1006\", \"first_name\": \"Kim\", \"last_name\": \"Lee\", \"email\": \"kim.lee@example.com\", \"phone\": null, \"city\": null, \"state\": null, \"postal_code\": null, \"country\": \"US\"}, \"form\": \"Newsletter import\", \"attribution\": {\"landing_page\": \"https://coastline-smile.example/offer/whitening\", \"utm_source\": \"newsletter\", \"utm_medium\": \"email\", \"utm_campaign\": \"dec_news\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+      "stage": "validate",
+      "error": "event_time is 10 days old; Meta rejects events older than 7 days; website events need client_user_agent",
+      "attempts": 2,
+      "created_at": "2026-12-30T18:04:30Z",
+      "last_try_at": "2026-12-30T18:28:30Z",
+      "resolved_at": null
+    },
+    {
+      "id": 4,
+      "crm_event_id": "evt_1003_won",
+      "payload": "{\"event_id\": \"evt_1003_won\", \"type\": \"deal.won\", \"timestamp\": \"2026-12-30T16:40:00Z\", \"contact\": {\"id\": \"c_1003\", \"first_name\": \"Sam\", \"last_name\": \"Patel\", \"email\": \"sam.patel@example.net\", \"phone\": \"+1 858-555-0103\", \"city\": \"La Jolla\", \"state\": \"CA\", \"postal_code\": \"92037\", \"country\": \"US\"}, \"opportunity\": {\"id\": \"opp_5003\", \"name\": \"Invisalign starter\", \"value\": 2400, \"currency\": null, \"pipeline\": \"Patients\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+      "stage": "validate",
+      "error": "Purchase requires custom_data.currency",
+      "attempts": 2,
+      "created_at": "2026-12-30T18:07:00Z",
+      "last_try_at": "2026-12-30T18:28:30Z",
+      "resolved_at": null
+    }
+  ],
+  "received": [
+    {
+      "event_id": "evt_1001_lead",
+      "type": "lead.created",
+      "contact_id": "c_1001",
+      "received_at": "2026-12-30T18:00:30Z",
+      "payload": "{\"event_id\": \"evt_1001_lead\", \"type\": \"lead.created\", \"timestamp\": \"2026-12-27T17:00:11Z\", \"contact\": {\"id\": \"c_1001\", \"first_name\": \" John \", \"last_name\": \"Doe\", \"email\": \" John.Doe@Example.com \", \"phone\": \"(619) 555-0101\", \"city\": \"San Diego\", \"state\": \"CA\", \"postal_code\": \"92101-1234\", \"country\": \"US\"}, \"form\": \"Whitening offer form\", \"attribution\": {\"fbclid\": \"IwAR1demoJohnDoe\", \"landing_at\": \"2026-12-27T16:58:00Z\", \"fbp\": \"fb.1.1798387000000.1122334455\", \"ip\": \"203.0.113.10\", \"user_agent\": \"Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1\", \"landing_page\": \"https://coastline-smile.example/offer/whitening\", \"pixel_event_id\": \"lead.c_1001.1798390811\", \"utm_source\": \"facebook\", \"utm_medium\": \"paid_social\", \"utm_campaign\": \"dec_whitening\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+      "status": "sent",
+      "note": "Lead match 10.0/10"
+    },
+    {
+      "event_id": "evt_1001_appt",
+      "type": "appointment.booked",
+      "contact_id": "c_1001",
+      "received_at": "2026-12-30T18:01:00Z",
+      "payload": "{\"event_id\": \"evt_1001_appt\", \"type\": \"appointment.booked\", \"timestamp\": \"2026-12-27T17:06:40Z\", \"contact\": {\"id\": \"c_1001\", \"first_name\": \" John \", \"last_name\": \"Doe\", \"email\": \" John.Doe@Example.com \", \"phone\": \"(619) 555-0101\", \"city\": \"San Diego\", \"state\": \"CA\", \"postal_code\": \"92101-1234\", \"country\": \"US\"}, \"attribution\": {\"fbclid\": \"IwAR1demoJohnDoe\", \"landing_at\": \"2026-12-27T16:58:00Z\", \"fbp\": \"fb.1.1798387000000.1122334455\", \"ip\": \"203.0.113.10\", \"user_agent\": \"Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1\", \"landing_page\": \"https://coastline-smile.example/offer/whitening\"}, \"appointment\": {\"id\": \"apt_7001\", \"calendar\": \"New patient consult\", \"start\": \"2027-01-04T17:00:00Z\", \"status\": \"booked\", \"source\": \"booking_widget\", \"page_url\": \"https://coastline-smile.example/offer/whitening/book\", \"pixel_event_id\": \"schedule.c_1001.1798391200\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+      "status": "sent",
+      "note": "Schedule match 10.0/10"
+    },
+    {
+      "event_id": "evt_1002_lead",
+      "type": "lead.created",
+      "contact_id": "c_1002",
+      "received_at": "2026-12-30T18:01:30Z",
+      "payload": "{\"event_id\": \"evt_1002_lead\", \"type\": \"lead.created\", \"timestamp\": \"2026-12-28T15:20:30Z\", \"contact\": {\"id\": \"c_1002\", \"first_name\": \"Maria\", \"last_name\": \"Chen\", \"email\": \"maria.chen@example.org\", \"phone\": null, \"city\": \"Chula Vista\", \"state\": \"CA\", \"postal_code\": \"91910\", \"country\": \"US\"}, \"form\": \"Whitening offer form\", \"attribution\": {\"fbp\": \"fb.1.1798470600000.9988776655\", \"ip\": \"198.51.100.22\", \"user_agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\", \"landing_page\": \"https://coastline-smile.example/offer/whitening\", \"pixel_event_id\": \"lead.c_1002.1798471230\", \"utm_source\": \"instagram\", \"utm_medium\": \"social\", \"utm_campaign\": \"profile_link\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+      "status": "sent",
+      "note": "Lead match 6.0/10"
+    },
+    {
+      "event_id": "evt_1003_lead",
+      "type": "lead.created",
+      "contact_id": "c_1003",
+      "received_at": "2026-12-30T18:02:30Z",
+      "payload": "{\"event_id\": \"evt_1003_lead\", \"type\": \"lead.created\", \"timestamp\": \"2026-12-28T19:00:05Z\", \"contact\": {\"id\": \"c_1003\", \"first_name\": \"Sam\", \"last_name\": \"Patel\", \"email\": \"sam.patel@example.net\", \"phone\": \"+1 858-555-0103\", \"city\": \"La Jolla\", \"state\": \"CA\", \"postal_code\": \"92037\", \"country\": \"US\"}, \"form\": \"New patient form\", \"attribution\": {\"fbp\": \"fb.1.1798484400000.5566778899\", \"ip\": \"203.0.113.33\", \"user_agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\", \"landing_page\": \"https://coastline-smile.example/new-patient\", \"pixel_event_id\": \"lead.c_1003.1798484405\", \"utm_source\": \"google\", \"utm_medium\": \"cpc\", \"utm_campaign\": \"brand_search\", \"gclid\": \"Cj0demoSamPatel\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+      "status": "sent",
+      "note": "Lead match 8.5/10"
+    },
+    {
+      "event_id": "evt_1004_lead",
+      "type": "lead.created",
+      "contact_id": "c_1004",
+      "received_at": "2026-12-30T18:03:00Z",
+      "payload": "{\"event_id\": \"evt_1004_lead\", \"type\": \"lead.created\", \"timestamp\": \"2026-12-29T14:10:00Z\", \"contact\": {\"id\": \"c_1004\", \"first_name\": \"Ana\", \"last_name\": \"Ruiz\", \"email\": \"ana.ruiz@example.com\", \"phone\": \"619.555.0104\", \"city\": \"San Diego\", \"state\": \"CA\", \"postal_code\": \"92103\", \"country\": \"US\"}, \"form\": \"New patient form\", \"attribution\": {\"fbclid\": \"IwAR1demoAnaRuiz\", \"landing_at\": \"2026-12-29T14:00:00Z\", \"fbp\": \"fb.1.1798552800000.4433221100\", \"ip\": \"198.51.100.41\", \"user_agent\": \"Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1\", \"landing_page\": \"https://coastline-smile.example/new-patient\", \"pixel_event_id\": \"lead.c_1004.1798553400\", \"utm_source\": \"facebook\", \"utm_medium\": \"paid_social\", \"utm_campaign\": \"new_patient_offer\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+      "status": "sent",
+      "note": "Lead match 10.0/10"
+    },
+    {
+      "event_id": "evt_1004_appt",
+      "type": "appointment.booked",
+      "contact_id": "c_1004",
+      "received_at": "2026-12-30T18:03:30Z",
+      "payload": "{\"event_id\": \"evt_1004_appt\", \"type\": \"appointment.booked\", \"timestamp\": \"2026-12-29T16:30:00Z\", \"contact\": {\"id\": \"c_1004\", \"first_name\": \"Ana\", \"last_name\": \"Ruiz\", \"email\": \"ana.ruiz@example.com\", \"phone\": \"619.555.0104\", \"city\": \"San Diego\", \"state\": \"CA\", \"postal_code\": \"92103\", \"country\": \"US\"}, \"appointment\": {\"id\": \"apt_7004\", \"calendar\": \"New patient consult\", \"start\": \"2027-01-05T18:00:00Z\", \"status\": \"booked\", \"source\": \"manual\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+      "status": "sent",
+      "note": "Schedule match 7.25/10"
+    },
+    {
+      "event_id": "evt_1005_lead",
+      "type": "lead.created",
+      "contact_id": "c_1005",
+      "received_at": "2026-12-30T18:04:00Z",
+      "payload": "{\"event_id\": \"evt_1005_lead\", \"type\": \"lead.created\", \"timestamp\": \"2026-12-30T17:45:00Z\", \"contact\": {\"id\": \"c_1005\", \"first_name\": \"José\", \"last_name\": \"Álvarez-Ortiz\", \"email\": null, \"phone\": \"+1 (760) 555-0105\", \"city\": \"Oceanside\", \"state\": \"California\", \"postal_code\": \"92054\", \"country\": \"US\"}, \"form\": \"New patient form\", \"attribution\": {\"fbclid\": \"IwAR1demoJoseAlvarez\", \"landing_at\": \"2026-12-30T17:40:00Z\", \"ip\": \"203.0.113.55\", \"user_agent\": \"Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1\", \"landing_page\": \"https://coastline-smile.example/new-patient\", \"pixel_event_id\": \"lead.c_1005.1798652700\", \"utm_source\": \"facebook\", \"utm_medium\": \"paid_social\", \"utm_campaign\": \"new_patient_offer\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+      "status": "sent",
+      "note": "Lead match 6.5/10"
+    },
+    {
+      "event_id": "evt_1006_lead",
+      "type": "lead.created",
+      "contact_id": "c_1006",
+      "received_at": "2026-12-30T18:04:30Z",
+      "payload": "{\"event_id\": \"evt_1006_lead\", \"type\": \"lead.created\", \"timestamp\": \"2026-12-20T10:00:00Z\", \"contact\": {\"id\": \"c_1006\", \"first_name\": \"Kim\", \"last_name\": \"Lee\", \"email\": \"kim.lee@example.com\", \"phone\": null, \"city\": null, \"state\": null, \"postal_code\": null, \"country\": \"US\"}, \"form\": \"Newsletter import\", \"attribution\": {\"landing_page\": \"https://coastline-smile.example/offer/whitening\", \"utm_source\": \"newsletter\", \"utm_medium\": \"email\", \"utm_campaign\": \"dec_news\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+      "status": "dead_lettered",
+      "note": "validate: event_time is 10 days old; Meta rejects events older than 7 days; website events need client_user_agent"
+    },
+    {
+      "event_id": "evt_1007_lead",
+      "type": "lead.created",
+      "contact_id": "c_1007",
+      "received_at": "2026-12-30T18:05:00Z",
+      "payload": "{\"event_id\": \"evt_1007_lead\", \"type\": \"lead.created\", \"timestamp\": \"2026-12-30T12:30:00Z\", \"contact\": {\"id\": \"c_1007\", \"first_name\": \"Dana\", \"last_name\": \"Brooks\", \"email\": \"dana.brooks@example.com\", \"phone\": \"6195550107\", \"city\": \"El Cajon\", \"state\": \"CA\", \"postal_code\": \"92020\", \"country\": \"US\"}, \"form\": \"Whitening offer form\", \"attribution\": {\"fbclid\": \"IwAR1demoDanaBrooks\", \"landing_at\": \"2026-12-30T12:25:00Z\", \"fbp\": \"fb.1.1798633500000.1212121212\", \"ip\": \"198.51.100.70\", \"user_agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\", \"landing_page\": \"https://coastline-smile.example/offer/whitening\", \"pixel_event_id\": \"lead.c_1007.1798633800\", \"utm_source\": \"facebook\", \"utm_medium\": \"paid_social\", \"utm_campaign\": \"dec_whitening\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+      "status": "sent",
+      "note": "Lead match 10.0/10"
+    },
+    {
+      "event_id": "evt_1008_lead",
+      "type": "lead.created",
+      "contact_id": "c_1008",
+      "received_at": "2026-12-30T18:05:30Z",
+      "payload": "{\"event_id\": \"evt_1008_lead\", \"type\": \"lead.created\", \"timestamp\": \"2026-12-29T09:00:00Z\", \"contact\": {\"id\": \"c_1008\", \"first_name\": \"Chris\", \"last_name\": \"Young\", \"email\": \"chris.young@example.com\", \"phone\": null, \"city\": \"Santee\", \"state\": \"CA\", \"postal_code\": \"92071\", \"country\": \"US\"}, \"form\": \"New patient form\", \"attribution\": {\"ip\": \"203.0.113.80\", \"user_agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\", \"landing_page\": \"https://coastline-smile.example/new-patient\", \"pixel_event_id\": \"lead.c_1008.1798536000\", \"utm_source\": \"google\", \"utm_medium\": \"organic\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+      "status": "sent",
+      "note": "Lead match 5.5/10"
+    },
+    {
+      "event_id": "evt_1008_appt",
+      "type": "appointment.booked",
+      "contact_id": "c_1008",
+      "received_at": "2026-12-30T18:06:00Z",
+      "payload": "{\"event_id\": \"evt_1008_appt\", \"type\": \"appointment.booked\", \"timestamp\": \"2026-12-29T09:20:00Z\", \"contact\": {\"id\": \"c_1008\", \"first_name\": \"Chris\", \"last_name\": \"Young\", \"email\": \"chris.young@example.com\", \"phone\": null, \"city\": \"Santee\", \"state\": \"CA\", \"postal_code\": \"92071\", \"country\": \"US\"}, \"appointment\": {\"id\": \"apt_7008\", \"calendar\": \"New patient consult\", \"start\": \"2027-01-06T17:00:00Z\", \"status\": \"cancelled\", \"source\": \"booking_widget\", \"page_url\": \"https://coastline-smile.example/new-patient/book\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+      "status": "ignored",
+      "note": "appointment was cancelled"
+    },
+    {
+      "event_id": "evt_1001_won",
+      "type": "deal.won",
+      "contact_id": "c_1001",
+      "received_at": "2026-12-30T18:06:30Z",
+      "payload": "{\"event_id\": \"evt_1001_won\", \"type\": \"deal.won\", \"timestamp\": \"2026-12-29T22:15:00Z\", \"contact\": {\"id\": \"c_1001\", \"first_name\": \" John \", \"last_name\": \"Doe\", \"email\": \" John.Doe@Example.com \", \"phone\": \"(619) 555-0101\", \"city\": \"San Diego\", \"state\": \"CA\", \"postal_code\": \"92101-1234\", \"country\": \"US\"}, \"opportunity\": {\"id\": \"opp_5001\", \"name\": \"Whitening + cleaning package\", \"value\": 1800, \"currency\": \"usd\", \"pipeline\": \"Patients\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+      "status": "sent",
+      "note": "Purchase match 7.25/10"
+    },
+    {
+      "event_id": "evt_1003_won",
+      "type": "deal.won",
+      "contact_id": "c_1003",
+      "received_at": "2026-12-30T18:07:00Z",
+      "payload": "{\"event_id\": \"evt_1003_won\", \"type\": \"deal.won\", \"timestamp\": \"2026-12-30T16:40:00Z\", \"contact\": {\"id\": \"c_1003\", \"first_name\": \"Sam\", \"last_name\": \"Patel\", \"email\": \"sam.patel@example.net\", \"phone\": \"+1 858-555-0103\", \"city\": \"La Jolla\", \"state\": \"CA\", \"postal_code\": \"92037\", \"country\": \"US\"}, \"opportunity\": {\"id\": \"opp_5003\", \"name\": \"Invisalign starter\", \"value\": 2400, \"currency\": null, \"pipeline\": \"Patients\"}, \"location\": {\"id\": \"loc_bp_coastline\", \"name\": \"Coastline Smile Studio (fictional client of Brightpath Media)\"}}",
+      "status": "dead_lettered",
+      "note": "validate: Purchase requires custom_data.currency"
+    }
+  ],
+  "sent_count": 10,
+  "inspector": [
+    {
+      "id": "evt_1001_appt",
+      "type": "appointment.booked",
+      "raw": {
+        "event_id": "evt_1001_appt",
+        "type": "appointment.booked",
+        "timestamp": "2026-12-27T17:06:40Z",
+        "contact": {
+          "id": "c_1001",
+          "first_name": " John ",
+          "last_name": "Doe",
+          "email": " John.Doe@Example.com ",
+          "phone": "(619) 555-0101",
+          "city": "San Diego",
+          "state": "CA",
+          "postal_code": "92101-1234",
+          "country": "US"
+        },
+        "attribution": {
+          "fbclid": "IwAR1demoJohnDoe",
+          "landing_at": "2026-12-27T16:58:00Z",
+          "fbp": "fb.1.1798387000000.1122334455",
+          "ip": "203.0.113.10",
+          "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1",
+          "landing_page": "https://coastline-smile.example/offer/whitening"
+        },
+        "appointment": {
+          "id": "apt_7001",
+          "calendar": "New patient consult",
+          "start": "2027-01-04T17:00:00Z",
+          "status": "booked",
+          "source": "booking_widget",
+          "page_url": "https://coastline-smile.example/offer/whitening/book",
+          "pixel_event_id": "schedule.c_1001.1798391200"
+        },
+        "location": {
+          "id": "loc_bp_coastline",
+          "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+        }
+      },
+      "normalized": {
+        "em": "john.doe@example.com",
+        "ph": "16195550101",
+        "fn": "john",
+        "ln": "doe",
+        "ct": "sandiego",
+        "st": "ca",
+        "zp": "92101",
+        "country": "us",
+        "external_id": "c_1001"
+      },
+      "capi": {
+        "data": [
+          {
+            "event_name": "Schedule",
+            "event_time": 1798391200,
+            "event_id": "schedule.c_1001.1798391200",
+            "action_source": "website",
+            "user_data": {
+              "em": [
+                "836f82db99121b3481011f16b49dfa5fbc714a0d1b1b9f784a1ebbbf5b39577f"
+              ],
+              "ph": [
+                "e0c6204e7930b6820a03982472ae1b001af87a1c1eb25ce226e8861f616a1e4e"
+              ],
+              "fn": [
+                "96d9632f363564cc3032521409cf22a852f2032eec099ed5967c0d000cec607a"
+              ],
+              "ln": [
+                "799ef92a11af918e3fb741df42934f3b568ed2d93ac1df74f1b8d41a27932a6f"
+              ],
+              "ct": [
+                "4fb5ca3b980f7bc3ec7a71345c4e025aa55c604e8faca407614ca648e8a35331"
+              ],
+              "st": [
+                "6959097001d10501ac7d54c0bdb8db61420f658f2922cc26e46d536119a31126"
+              ],
+              "zp": [
+                "0c63ebeb401cc071ed9d6c0bddff77ecc458a92cbf5b9994fe9d729b97ff1e3e"
+              ],
+              "country": [
+                "79adb2a2fce5c6ba215fe5f27f532d4e7edbac4b6a5e09e1ef3a08084a904621"
+              ],
+              "external_id": [
+                "560db2130705646ea6f6ffd88772ba69b10ea22bfd2d7d6b820d668264d9c51f"
+              ],
+              "client_ip_address": "203.0.113.10",
+              "client_user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1",
+              "fbp": "fb.1.1798387000000.1122334455",
+              "fbc": "fb.1.1798390680000.IwAR1demoJohnDoe"
+            },
+            "custom_data": {
+              "content_name": "New patient consult"
+            },
+            "event_source_url": "https://coastline-smile.example/offer/whitening"
+          }
+        ],
+        "test_event_code": "TEST48213"
+      },
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "match": {
+          "score": 10.0,
+          "grade": "Great",
+          "have": [
+            "email",
+            "phone",
+            "click ID (fbc)",
+            "external_id",
+            "IP + user agent",
+            "browser ID (fbp)",
+            "first + last name",
+            "city, state, zip"
+          ],
+          "missing": [],
+          "explanation": "Great (10.0/10): has email, phone, click ID (fbc), external_id, IP + user agent, browser ID (fbp), first + last name, city, state, zip."
+        }
+      },
+      "outcome": {
+        "status": "sent",
+        "note": "Schedule match 10.0/10"
+      }
+    },
+    {
+      "id": "evt_1001_lead",
+      "type": "lead.created",
+      "raw": {
+        "event_id": "evt_1001_lead",
+        "type": "lead.created",
+        "timestamp": "2026-12-27T17:00:11Z",
+        "contact": {
+          "id": "c_1001",
+          "first_name": " John ",
+          "last_name": "Doe",
+          "email": " John.Doe@Example.com ",
+          "phone": "(619) 555-0101",
+          "city": "San Diego",
+          "state": "CA",
+          "postal_code": "92101-1234",
+          "country": "US"
+        },
+        "form": "Whitening offer form",
+        "attribution": {
+          "fbclid": "IwAR1demoJohnDoe",
+          "landing_at": "2026-12-27T16:58:00Z",
+          "fbp": "fb.1.1798387000000.1122334455",
+          "ip": "203.0.113.10",
+          "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1",
+          "landing_page": "https://coastline-smile.example/offer/whitening",
+          "pixel_event_id": "lead.c_1001.1798390811",
+          "utm_source": "facebook",
+          "utm_medium": "paid_social",
+          "utm_campaign": "dec_whitening"
+        },
+        "location": {
+          "id": "loc_bp_coastline",
+          "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+        }
+      },
+      "normalized": {
+        "em": "john.doe@example.com",
+        "ph": "16195550101",
+        "fn": "john",
+        "ln": "doe",
+        "ct": "sandiego",
+        "st": "ca",
+        "zp": "92101",
+        "country": "us",
+        "external_id": "c_1001"
+      },
+      "capi": {
+        "data": [
+          {
+            "event_name": "Lead",
+            "event_time": 1798390811,
+            "event_id": "lead.c_1001.1798390811",
+            "action_source": "website",
+            "user_data": {
+              "em": [
+                "836f82db99121b3481011f16b49dfa5fbc714a0d1b1b9f784a1ebbbf5b39577f"
+              ],
+              "ph": [
+                "e0c6204e7930b6820a03982472ae1b001af87a1c1eb25ce226e8861f616a1e4e"
+              ],
+              "fn": [
+                "96d9632f363564cc3032521409cf22a852f2032eec099ed5967c0d000cec607a"
+              ],
+              "ln": [
+                "799ef92a11af918e3fb741df42934f3b568ed2d93ac1df74f1b8d41a27932a6f"
+              ],
+              "ct": [
+                "4fb5ca3b980f7bc3ec7a71345c4e025aa55c604e8faca407614ca648e8a35331"
+              ],
+              "st": [
+                "6959097001d10501ac7d54c0bdb8db61420f658f2922cc26e46d536119a31126"
+              ],
+              "zp": [
+                "0c63ebeb401cc071ed9d6c0bddff77ecc458a92cbf5b9994fe9d729b97ff1e3e"
+              ],
+              "country": [
+                "79adb2a2fce5c6ba215fe5f27f532d4e7edbac4b6a5e09e1ef3a08084a904621"
+              ],
+              "external_id": [
+                "560db2130705646ea6f6ffd88772ba69b10ea22bfd2d7d6b820d668264d9c51f"
+              ],
+              "client_ip_address": "203.0.113.10",
+              "client_user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1",
+              "fbp": "fb.1.1798387000000.1122334455",
+              "fbc": "fb.1.1798390680000.IwAR1demoJohnDoe"
+            },
+            "custom_data": {
+              "lead_event_source": "Brightpath funnel",
+              "content_name": "Whitening offer form"
+            },
+            "event_source_url": "https://coastline-smile.example/offer/whitening"
+          }
+        ],
+        "test_event_code": "TEST48213"
+      },
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "match": {
+          "score": 10.0,
+          "grade": "Great",
+          "have": [
+            "email",
+            "phone",
+            "click ID (fbc)",
+            "external_id",
+            "IP + user agent",
+            "browser ID (fbp)",
+            "first + last name",
+            "city, state, zip"
+          ],
+          "missing": [],
+          "explanation": "Great (10.0/10): has email, phone, click ID (fbc), external_id, IP + user agent, browser ID (fbp), first + last name, city, state, zip."
+        }
+      },
+      "outcome": {
+        "status": "sent",
+        "note": "Lead match 10.0/10"
+      }
+    },
+    {
+      "id": "evt_1001_won",
+      "type": "deal.won",
+      "raw": {
+        "event_id": "evt_1001_won",
+        "type": "deal.won",
+        "timestamp": "2026-12-29T22:15:00Z",
+        "contact": {
+          "id": "c_1001",
+          "first_name": " John ",
+          "last_name": "Doe",
+          "email": " John.Doe@Example.com ",
+          "phone": "(619) 555-0101",
+          "city": "San Diego",
+          "state": "CA",
+          "postal_code": "92101-1234",
+          "country": "US"
+        },
+        "opportunity": {
+          "id": "opp_5001",
+          "name": "Whitening + cleaning package",
+          "value": 1800,
+          "currency": "usd",
+          "pipeline": "Patients"
+        },
+        "location": {
+          "id": "loc_bp_coastline",
+          "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+        }
+      },
+      "normalized": {
+        "em": "john.doe@example.com",
+        "ph": "16195550101",
+        "fn": "john",
+        "ln": "doe",
+        "ct": "sandiego",
+        "st": "ca",
+        "zp": "92101",
+        "country": "us",
+        "external_id": "c_1001"
+      },
+      "capi": {
+        "data": [
+          {
+            "event_name": "Purchase",
+            "event_time": 1798582500,
+            "event_id": "purchase_opp_5001",
+            "action_source": "system_generated",
+            "user_data": {
+              "em": [
+                "836f82db99121b3481011f16b49dfa5fbc714a0d1b1b9f784a1ebbbf5b39577f"
+              ],
+              "ph": [
+                "e0c6204e7930b6820a03982472ae1b001af87a1c1eb25ce226e8861f616a1e4e"
+              ],
+              "fn": [
+                "96d9632f363564cc3032521409cf22a852f2032eec099ed5967c0d000cec607a"
+              ],
+              "ln": [
+                "799ef92a11af918e3fb741df42934f3b568ed2d93ac1df74f1b8d41a27932a6f"
+              ],
+              "ct": [
+                "4fb5ca3b980f7bc3ec7a71345c4e025aa55c604e8faca407614ca648e8a35331"
+              ],
+              "st": [
+                "6959097001d10501ac7d54c0bdb8db61420f658f2922cc26e46d536119a31126"
+              ],
+              "zp": [
+                "0c63ebeb401cc071ed9d6c0bddff77ecc458a92cbf5b9994fe9d729b97ff1e3e"
+              ],
+              "country": [
+                "79adb2a2fce5c6ba215fe5f27f532d4e7edbac4b6a5e09e1ef3a08084a904621"
+              ],
+              "external_id": [
+                "560db2130705646ea6f6ffd88772ba69b10ea22bfd2d7d6b820d668264d9c51f"
+              ]
+            },
+            "custom_data": {
+              "value": 1800.0,
+              "currency": "USD",
+              "content_name": "Whitening + cleaning package"
+            }
+          }
+        ],
+        "test_event_code": "TEST48213"
+      },
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "match": {
+          "score": 7.25,
+          "grade": "Good",
+          "have": [
+            "email",
+            "phone",
+            "external_id",
+            "first + last name",
+            "city, state, zip"
+          ],
+          "missing": [
+            {
+              "key": "click ID (fbc)",
+              "adds": 1.5,
+              "fix": "capture fbclid from the landing page URL in a hidden form field"
+            },
+            {
+              "key": "IP + user agent",
+              "adds": 0.75,
+              "fix": "capture both on the form submit"
+            },
+            {
+              "key": "browser ID (fbp)",
+              "adds": 0.5,
+              "fix": "read the _fbp cookie into a hidden form field"
+            }
+          ],
+          "explanation": "Good (7.25/10): has email, phone, external_id, first + last name, city, state, zip. Biggest gain: add click ID (fbc) (+1.5)."
+        }
+      },
+      "outcome": {
+        "status": "sent",
+        "note": "Purchase match 7.25/10"
+      }
+    },
+    {
+      "id": "evt_1002_lead",
+      "type": "lead.created",
+      "raw": {
+        "event_id": "evt_1002_lead",
+        "type": "lead.created",
+        "timestamp": "2026-12-28T15:20:30Z",
+        "contact": {
+          "id": "c_1002",
+          "first_name": "Maria",
+          "last_name": "Chen",
+          "email": "maria.chen@example.org",
+          "phone": null,
+          "city": "Chula Vista",
+          "state": "CA",
+          "postal_code": "91910",
+          "country": "US"
+        },
+        "form": "Whitening offer form",
+        "attribution": {
+          "fbp": "fb.1.1798470600000.9988776655",
+          "ip": "198.51.100.22",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+          "landing_page": "https://coastline-smile.example/offer/whitening",
+          "pixel_event_id": "lead.c_1002.1798471230",
+          "utm_source": "instagram",
+          "utm_medium": "social",
+          "utm_campaign": "profile_link"
+        },
+        "location": {
+          "id": "loc_bp_coastline",
+          "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+        }
+      },
+      "normalized": {
+        "em": "maria.chen@example.org",
+        "ph": null,
+        "fn": "maria",
+        "ln": "chen",
+        "ct": "chulavista",
+        "st": "ca",
+        "zp": "91910",
+        "country": "us",
+        "external_id": "c_1002"
+      },
+      "capi": {
+        "data": [
+          {
+            "event_name": "Lead",
+            "event_time": 1798471230,
+            "event_id": "lead.c_1002.1798471230",
+            "action_source": "website",
+            "user_data": {
+              "em": [
+                "b312e8948709f24922205c540407098a12a828974d11d00f801b09023a46767e"
+              ],
+              "fn": [
+                "94aec9fbed989ece189a7e172c9cf41669050495152bc4c1dbf2a38d7fd85627"
+              ],
+              "ln": [
+                "3abd72ec6352d6085d85e34f0478dca7d14ef8048f3c1986e28106d654713946"
+              ],
+              "ct": [
+                "41b3f75954374c8d3ab33570f3bebcaa6f45428024709c753ec132a1b91b6a74"
+              ],
+              "st": [
+                "6959097001d10501ac7d54c0bdb8db61420f658f2922cc26e46d536119a31126"
+              ],
+              "zp": [
+                "0ab99e43ef58545cfa6a8fd917f0d5e627b3c6fbaae523e3268e320b72ef7d36"
+              ],
+              "country": [
+                "79adb2a2fce5c6ba215fe5f27f532d4e7edbac4b6a5e09e1ef3a08084a904621"
+              ],
+              "external_id": [
+                "5bf7432be5a780df37ba146e26147d3e0efd284b03a7df773908cb4b89dbc189"
+              ],
+              "client_ip_address": "198.51.100.22",
+              "client_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+              "fbp": "fb.1.1798470600000.9988776655"
+            },
+            "custom_data": {
+              "lead_event_source": "Brightpath funnel",
+              "content_name": "Whitening offer form"
+            },
+            "event_source_url": "https://coastline-smile.example/offer/whitening"
+          }
+        ],
+        "test_event_code": "TEST48213"
+      },
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "match": {
+          "score": 6.0,
+          "grade": "Good",
+          "have": [
+            "email",
+            "external_id",
+            "IP + user agent",
+            "browser ID (fbp)",
+            "first + last name",
+            "city, state, zip"
+          ],
+          "missing": [
+            {
+              "key": "phone",
+              "adds": 2.5,
+              "fix": "ask for phone on the form and map it, with country code"
+            },
+            {
+              "key": "click ID (fbc)",
+              "adds": 1.5,
+              "fix": "capture fbclid from the landing page URL in a hidden form field"
+            }
+          ],
+          "explanation": "Good (6.0/10): has email, external_id, IP + user agent, browser ID (fbp), first + last name, city, state, zip. Biggest gain: add phone (+2.5)."
+        }
+      },
+      "outcome": {
+        "status": "sent",
+        "note": "Lead match 6.0/10"
+      }
+    },
+    {
+      "id": "evt_1003_lead",
+      "type": "lead.created",
+      "raw": {
+        "event_id": "evt_1003_lead",
+        "type": "lead.created",
+        "timestamp": "2026-12-28T19:00:05Z",
+        "contact": {
+          "id": "c_1003",
+          "first_name": "Sam",
+          "last_name": "Patel",
+          "email": "sam.patel@example.net",
+          "phone": "+1 858-555-0103",
+          "city": "La Jolla",
+          "state": "CA",
+          "postal_code": "92037",
+          "country": "US"
+        },
+        "form": "New patient form",
+        "attribution": {
+          "fbp": "fb.1.1798484400000.5566778899",
+          "ip": "203.0.113.33",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+          "landing_page": "https://coastline-smile.example/new-patient",
+          "pixel_event_id": "lead.c_1003.1798484405",
+          "utm_source": "google",
+          "utm_medium": "cpc",
+          "utm_campaign": "brand_search",
+          "gclid": "Cj0demoSamPatel"
+        },
+        "location": {
+          "id": "loc_bp_coastline",
+          "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+        }
+      },
+      "normalized": {
+        "em": "sam.patel@example.net",
+        "ph": "18585550103",
+        "fn": "sam",
+        "ln": "patel",
+        "ct": "lajolla",
+        "st": "ca",
+        "zp": "92037",
+        "country": "us",
+        "external_id": "c_1003"
+      },
+      "capi": {
+        "data": [
+          {
+            "event_name": "Lead",
+            "event_time": 1798484405,
+            "event_id": "lead.c_1003.1798484405",
+            "action_source": "website",
+            "user_data": {
+              "em": [
+                "bd573fb75699e92cec92761b195783b78132efb3eefce1d1a95e8c615a805766"
+              ],
+              "ph": [
+                "469b8b475376a2f92289665f693cc3773d2ef6eb2fe8f2b8a141df5fac9b50b5"
+              ],
+              "fn": [
+                "e96e02d8e47f2a7c03be5117b3ed175c52aa30fb22028cf9c96f261563577605"
+              ],
+              "ln": [
+                "b26d28f46ceba1518fad6a7122320240084a5fe4fe73a5128fffcfffa86f2907"
+              ],
+              "ct": [
+                "4f4a1e034ee4b97158a17536f9f84c3b12c13847b0c8177379bd9616e0901aeb"
+              ],
+              "st": [
+                "6959097001d10501ac7d54c0bdb8db61420f658f2922cc26e46d536119a31126"
+              ],
+              "zp": [
+                "44e05c8ccde254e67f1592c29bd0ea4ba81a28c8e577c5ea348d2d96f844a56d"
+              ],
+              "country": [
+                "79adb2a2fce5c6ba215fe5f27f532d4e7edbac4b6a5e09e1ef3a08084a904621"
+              ],
+              "external_id": [
+                "a740ac65489b769d0311ee1b8b96e609ba7455589eee3e8605d63f676e1e3054"
+              ],
+              "client_ip_address": "203.0.113.33",
+              "client_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+              "fbp": "fb.1.1798484400000.5566778899"
+            },
+            "custom_data": {
+              "lead_event_source": "Brightpath funnel",
+              "content_name": "New patient form"
+            },
+            "event_source_url": "https://coastline-smile.example/new-patient"
+          }
+        ],
+        "test_event_code": "TEST48213"
+      },
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "match": {
+          "score": 8.5,
+          "grade": "Great",
+          "have": [
+            "email",
+            "phone",
+            "external_id",
+            "IP + user agent",
+            "browser ID (fbp)",
+            "first + last name",
+            "city, state, zip"
+          ],
+          "missing": [
+            {
+              "key": "click ID (fbc)",
+              "adds": 1.5,
+              "fix": "capture fbclid from the landing page URL in a hidden form field"
+            }
+          ],
+          "explanation": "Great (8.5/10): has email, phone, external_id, IP + user agent, browser ID (fbp), first + last name, city, state, zip. Biggest gain: add click ID (fbc) (+1.5)."
+        }
+      },
+      "outcome": {
+        "status": "sent",
+        "note": "Lead match 8.5/10"
+      }
+    },
+    {
+      "id": "evt_1003_won",
+      "type": "deal.won",
+      "raw": {
+        "event_id": "evt_1003_won",
+        "type": "deal.won",
+        "timestamp": "2026-12-30T16:40:00Z",
+        "contact": {
+          "id": "c_1003",
+          "first_name": "Sam",
+          "last_name": "Patel",
+          "email": "sam.patel@example.net",
+          "phone": "+1 858-555-0103",
+          "city": "La Jolla",
+          "state": "CA",
+          "postal_code": "92037",
+          "country": "US"
+        },
+        "opportunity": {
+          "id": "opp_5003",
+          "name": "Invisalign starter",
+          "value": 2400,
+          "currency": null,
+          "pipeline": "Patients"
+        },
+        "location": {
+          "id": "loc_bp_coastline",
+          "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+        }
+      },
+      "normalized": {
+        "em": "sam.patel@example.net",
+        "ph": "18585550103",
+        "fn": "sam",
+        "ln": "patel",
+        "ct": "lajolla",
+        "st": "ca",
+        "zp": "92037",
+        "country": "us",
+        "external_id": "c_1003"
+      },
+      "capi": {
+        "data": [
+          {
+            "event_name": "Purchase",
+            "event_time": 1798648800,
+            "event_id": "purchase_opp_5003",
+            "action_source": "system_generated",
+            "user_data": {
+              "em": [
+                "bd573fb75699e92cec92761b195783b78132efb3eefce1d1a95e8c615a805766"
+              ],
+              "ph": [
+                "469b8b475376a2f92289665f693cc3773d2ef6eb2fe8f2b8a141df5fac9b50b5"
+              ],
+              "fn": [
+                "e96e02d8e47f2a7c03be5117b3ed175c52aa30fb22028cf9c96f261563577605"
+              ],
+              "ln": [
+                "b26d28f46ceba1518fad6a7122320240084a5fe4fe73a5128fffcfffa86f2907"
+              ],
+              "ct": [
+                "4f4a1e034ee4b97158a17536f9f84c3b12c13847b0c8177379bd9616e0901aeb"
+              ],
+              "st": [
+                "6959097001d10501ac7d54c0bdb8db61420f658f2922cc26e46d536119a31126"
+              ],
+              "zp": [
+                "44e05c8ccde254e67f1592c29bd0ea4ba81a28c8e577c5ea348d2d96f844a56d"
+              ],
+              "country": [
+                "79adb2a2fce5c6ba215fe5f27f532d4e7edbac4b6a5e09e1ef3a08084a904621"
+              ],
+              "external_id": [
+                "a740ac65489b769d0311ee1b8b96e609ba7455589eee3e8605d63f676e1e3054"
+              ]
+            },
+            "custom_data": {
+              "value": 2400.0,
+              "content_name": "Invisalign starter"
+            }
+          }
+        ],
+        "test_event_code": "TEST48213"
+      },
+      "validation": {
+        "ok": false,
+        "errors": [
+          "Purchase requires custom_data.currency"
+        ],
+        "warnings": [],
+        "match": {
+          "score": 7.25,
+          "grade": "Good",
+          "have": [
+            "email",
+            "phone",
+            "external_id",
+            "first + last name",
+            "city, state, zip"
+          ],
+          "missing": [
+            {
+              "key": "click ID (fbc)",
+              "adds": 1.5,
+              "fix": "capture fbclid from the landing page URL in a hidden form field"
+            },
+            {
+              "key": "IP + user agent",
+              "adds": 0.75,
+              "fix": "capture both on the form submit"
+            },
+            {
+              "key": "browser ID (fbp)",
+              "adds": 0.5,
+              "fix": "read the _fbp cookie into a hidden form field"
+            }
+          ],
+          "explanation": "Good (7.25/10): has email, phone, external_id, first + last name, city, state, zip. Biggest gain: add click ID (fbc) (+1.5)."
+        }
+      },
+      "outcome": {
+        "status": "dead_lettered",
+        "note": "validate: Purchase requires custom_data.currency"
+      }
+    },
+    {
+      "id": "evt_1004_appt",
+      "type": "appointment.booked",
+      "raw": {
+        "event_id": "evt_1004_appt",
+        "type": "appointment.booked",
+        "timestamp": "2026-12-29T16:30:00Z",
+        "contact": {
+          "id": "c_1004",
+          "first_name": "Ana",
+          "last_name": "Ruiz",
+          "email": "ana.ruiz@example.com",
+          "phone": "619.555.0104",
+          "city": "San Diego",
+          "state": "CA",
+          "postal_code": "92103",
+          "country": "US"
+        },
+        "appointment": {
+          "id": "apt_7004",
+          "calendar": "New patient consult",
+          "start": "2027-01-05T18:00:00Z",
+          "status": "booked",
+          "source": "manual"
+        },
+        "location": {
+          "id": "loc_bp_coastline",
+          "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+        }
+      },
+      "normalized": {
+        "em": "ana.ruiz@example.com",
+        "ph": "16195550104",
+        "fn": "ana",
+        "ln": "ruiz",
+        "ct": "sandiego",
+        "st": "ca",
+        "zp": "92103",
+        "country": "us",
+        "external_id": "c_1004"
+      },
+      "capi": {
+        "data": [
+          {
+            "event_name": "Schedule",
+            "event_time": 1798561800,
+            "event_id": "schedule_c_1004",
+            "action_source": "phone_call",
+            "user_data": {
+              "em": [
+                "539dba384e7bad34cfe11197def7787e078172956b42bdfbb3e529537d6e0267"
+              ],
+              "ph": [
+                "fdcc626dfc209bc8469c7e73c926a27c178d239b61fe2b8b255b6cb468ccf042"
+              ],
+              "fn": [
+                "24d4b96f58da6d4a8512313bbd02a28ebf0ca95dec6e4c86ef78ce7f01e788ac"
+              ],
+              "ln": [
+                "7fac0d0407d163311247ad4e99c8a02cda51b32a7d544507e1e4873c7e1befaf"
+              ],
+              "ct": [
+                "4fb5ca3b980f7bc3ec7a71345c4e025aa55c604e8faca407614ca648e8a35331"
+              ],
+              "st": [
+                "6959097001d10501ac7d54c0bdb8db61420f658f2922cc26e46d536119a31126"
+              ],
+              "zp": [
+                "a219ea475441519861eae6677e68556f30471f13c6ad6c2218e0031eb2153d77"
+              ],
+              "country": [
+                "79adb2a2fce5c6ba215fe5f27f532d4e7edbac4b6a5e09e1ef3a08084a904621"
+              ],
+              "external_id": [
+                "17f5b8afd7c879adc31f98a87e8124a2dd2f9e82769de6f582a2a155ecab13bc"
+              ]
+            },
+            "custom_data": {
+              "content_name": "New patient consult"
+            }
+          }
+        ],
+        "test_event_code": "TEST48213"
+      },
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "match": {
+          "score": 7.25,
+          "grade": "Good",
+          "have": [
+            "email",
+            "phone",
+            "external_id",
+            "first + last name",
+            "city, state, zip"
+          ],
+          "missing": [
+            {
+              "key": "click ID (fbc)",
+              "adds": 1.5,
+              "fix": "capture fbclid from the landing page URL in a hidden form field"
+            },
+            {
+              "key": "IP + user agent",
+              "adds": 0.75,
+              "fix": "capture both on the form submit"
+            },
+            {
+              "key": "browser ID (fbp)",
+              "adds": 0.5,
+              "fix": "read the _fbp cookie into a hidden form field"
+            }
+          ],
+          "explanation": "Good (7.25/10): has email, phone, external_id, first + last name, city, state, zip. Biggest gain: add click ID (fbc) (+1.5)."
+        }
+      },
+      "outcome": {
+        "status": "sent",
+        "note": "Schedule match 7.25/10"
+      }
+    },
+    {
+      "id": "evt_1004_lead",
+      "type": "lead.created",
+      "raw": {
+        "event_id": "evt_1004_lead",
+        "type": "lead.created",
+        "timestamp": "2026-12-29T14:10:00Z",
+        "contact": {
+          "id": "c_1004",
+          "first_name": "Ana",
+          "last_name": "Ruiz",
+          "email": "ana.ruiz@example.com",
+          "phone": "619.555.0104",
+          "city": "San Diego",
+          "state": "CA",
+          "postal_code": "92103",
+          "country": "US"
+        },
+        "form": "New patient form",
+        "attribution": {
+          "fbclid": "IwAR1demoAnaRuiz",
+          "landing_at": "2026-12-29T14:00:00Z",
+          "fbp": "fb.1.1798552800000.4433221100",
+          "ip": "198.51.100.41",
+          "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1",
+          "landing_page": "https://coastline-smile.example/new-patient",
+          "pixel_event_id": "lead.c_1004.1798553400",
+          "utm_source": "facebook",
+          "utm_medium": "paid_social",
+          "utm_campaign": "new_patient_offer"
+        },
+        "location": {
+          "id": "loc_bp_coastline",
+          "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+        }
+      },
+      "normalized": {
+        "em": "ana.ruiz@example.com",
+        "ph": "16195550104",
+        "fn": "ana",
+        "ln": "ruiz",
+        "ct": "sandiego",
+        "st": "ca",
+        "zp": "92103",
+        "country": "us",
+        "external_id": "c_1004"
+      },
+      "capi": {
+        "data": [
+          {
+            "event_name": "Lead",
+            "event_time": 1798553400,
+            "event_id": "lead.c_1004.1798553400",
+            "action_source": "website",
+            "user_data": {
+              "em": [
+                "539dba384e7bad34cfe11197def7787e078172956b42bdfbb3e529537d6e0267"
+              ],
+              "ph": [
+                "fdcc626dfc209bc8469c7e73c926a27c178d239b61fe2b8b255b6cb468ccf042"
+              ],
+              "fn": [
+                "24d4b96f58da6d4a8512313bbd02a28ebf0ca95dec6e4c86ef78ce7f01e788ac"
+              ],
+              "ln": [
+                "7fac0d0407d163311247ad4e99c8a02cda51b32a7d544507e1e4873c7e1befaf"
+              ],
+              "ct": [
+                "4fb5ca3b980f7bc3ec7a71345c4e025aa55c604e8faca407614ca648e8a35331"
+              ],
+              "st": [
+                "6959097001d10501ac7d54c0bdb8db61420f658f2922cc26e46d536119a31126"
+              ],
+              "zp": [
+                "a219ea475441519861eae6677e68556f30471f13c6ad6c2218e0031eb2153d77"
+              ],
+              "country": [
+                "79adb2a2fce5c6ba215fe5f27f532d4e7edbac4b6a5e09e1ef3a08084a904621"
+              ],
+              "external_id": [
+                "17f5b8afd7c879adc31f98a87e8124a2dd2f9e82769de6f582a2a155ecab13bc"
+              ],
+              "client_ip_address": "198.51.100.41",
+              "client_user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1",
+              "fbp": "fb.1.1798552800000.4433221100",
+              "fbc": "fb.1.1798552800000.IwAR1demoAnaRuiz"
+            },
+            "custom_data": {
+              "lead_event_source": "Brightpath funnel",
+              "content_name": "New patient form"
+            },
+            "event_source_url": "https://coastline-smile.example/new-patient"
+          }
+        ],
+        "test_event_code": "TEST48213"
+      },
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "match": {
+          "score": 10.0,
+          "grade": "Great",
+          "have": [
+            "email",
+            "phone",
+            "click ID (fbc)",
+            "external_id",
+            "IP + user agent",
+            "browser ID (fbp)",
+            "first + last name",
+            "city, state, zip"
+          ],
+          "missing": [],
+          "explanation": "Great (10.0/10): has email, phone, click ID (fbc), external_id, IP + user agent, browser ID (fbp), first + last name, city, state, zip."
+        }
+      },
+      "outcome": {
+        "status": "sent",
+        "note": "Lead match 10.0/10"
+      }
+    },
+    {
+      "id": "evt_1005_lead",
+      "type": "lead.created",
+      "raw": {
+        "event_id": "evt_1005_lead",
+        "type": "lead.created",
+        "timestamp": "2026-12-30T17:45:00Z",
+        "contact": {
+          "id": "c_1005",
+          "first_name": "José",
+          "last_name": "Álvarez-Ortiz",
+          "email": null,
+          "phone": "+1 (760) 555-0105",
+          "city": "Oceanside",
+          "state": "California",
+          "postal_code": "92054",
+          "country": "US"
+        },
+        "form": "New patient form",
+        "attribution": {
+          "fbclid": "IwAR1demoJoseAlvarez",
+          "landing_at": "2026-12-30T17:40:00Z",
+          "ip": "203.0.113.55",
+          "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1",
+          "landing_page": "https://coastline-smile.example/new-patient",
+          "pixel_event_id": "lead.c_1005.1798652700",
+          "utm_source": "facebook",
+          "utm_medium": "paid_social",
+          "utm_campaign": "new_patient_offer"
+        },
+        "location": {
+          "id": "loc_bp_coastline",
+          "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+        }
+      },
+      "normalized": {
+        "em": null,
+        "ph": "17605550105",
+        "fn": "josé",
+        "ln": "álvarezortiz",
+        "ct": "oceanside",
+        "st": "ca",
+        "zp": "92054",
+        "country": "us",
+        "external_id": "c_1005"
+      },
+      "capi": {
+        "data": [
+          {
+            "event_name": "Lead",
+            "event_time": 1798652700,
+            "event_id": "lead.c_1005.1798652700",
+            "action_source": "website",
+            "user_data": {
+              "ph": [
+                "a32a538d07ab6f722af92a476231d709b88740d8b45cb30974d10711feeae883"
+              ],
+              "fn": [
+                "d994e1d001886fe5b45b1267bd1fa2b752ac50742579bd3dad7b2a2aa0ed6866"
+              ],
+              "ln": [
+                "0575e40adc89e940756eead2a711e8df28149855fa8bc5878524e256067c18b4"
+              ],
+              "ct": [
+                "e188a8ad557b7ff43bb80a3f6f2d01bb68246fc3be298c76e21318d6c48b4ff4"
+              ],
+              "st": [
+                "6959097001d10501ac7d54c0bdb8db61420f658f2922cc26e46d536119a31126"
+              ],
+              "zp": [
+                "33efd5d94ed598dd05a86c304a42ac7d2f40ff76e86c79a1b78608a7ce80785d"
+              ],
+              "country": [
+                "79adb2a2fce5c6ba215fe5f27f532d4e7edbac4b6a5e09e1ef3a08084a904621"
+              ],
+              "external_id": [
+                "99058866a5f23bb9cef51ddb9845158bc84b6c283c1de0161d68e967c9959e48"
+              ],
+              "client_ip_address": "203.0.113.55",
+              "client_user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1",
+              "fbc": "fb.1.1798652400000.IwAR1demoJoseAlvarez"
+            },
+            "custom_data": {
+              "lead_event_source": "Brightpath funnel",
+              "content_name": "New patient form"
+            },
+            "event_source_url": "https://coastline-smile.example/new-patient"
+          }
+        ],
+        "test_event_code": "TEST48213"
+      },
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "match": {
+          "score": 6.5,
+          "grade": "Good",
+          "have": [
+            "phone",
+            "click ID (fbc)",
+            "external_id",
+            "IP + user agent",
+            "first + last name",
+            "city, state, zip"
+          ],
+          "missing": [
+            {
+              "key": "email",
+              "adds": 3.0,
+              "fix": "map the contact's email into the webhook body"
+            },
+            {
+              "key": "browser ID (fbp)",
+              "adds": 0.5,
+              "fix": "read the _fbp cookie into a hidden form field"
+            }
+          ],
+          "explanation": "Good (6.5/10): has phone, click ID (fbc), external_id, IP + user agent, first + last name, city, state, zip. Biggest gain: add email (+3.0)."
+        }
+      },
+      "outcome": {
+        "status": "sent",
+        "note": "Lead match 6.5/10"
+      }
+    },
+    {
+      "id": "evt_1006_lead",
+      "type": "lead.created",
+      "raw": {
+        "event_id": "evt_1006_lead",
+        "type": "lead.created",
+        "timestamp": "2026-12-20T10:00:00Z",
+        "contact": {
+          "id": "c_1006",
+          "first_name": "Kim",
+          "last_name": "Lee",
+          "email": "kim.lee@example.com",
+          "phone": null,
+          "city": null,
+          "state": null,
+          "postal_code": null,
+          "country": "US"
+        },
+        "form": "Newsletter import",
+        "attribution": {
+          "landing_page": "https://coastline-smile.example/offer/whitening",
+          "utm_source": "newsletter",
+          "utm_medium": "email",
+          "utm_campaign": "dec_news"
+        },
+        "location": {
+          "id": "loc_bp_coastline",
+          "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+        }
+      },
+      "normalized": {
+        "em": "kim.lee@example.com",
+        "ph": null,
+        "fn": "kim",
+        "ln": "lee",
+        "ct": null,
+        "st": null,
+        "zp": null,
+        "country": "us",
+        "external_id": "c_1006"
+      },
+      "capi": {
+        "data": [
+          {
+            "event_name": "Lead",
+            "event_time": 1797760800,
+            "event_id": "lead_c_1006",
+            "action_source": "website",
+            "user_data": {
+              "em": [
+                "73574c6f68d4a0e8cee58ba32cb2299fcdd44013a41f9ce7aa487d90afdbd6ea"
+              ],
+              "fn": [
+                "26ae784d194a5760464348329af4eb9fca2b27bbf823742c968a61543e3a1153"
+              ],
+              "ln": [
+                "1508b697895abf03d55c3841f59236ab92c9ba6ba89795c8337fcf392fdee8b4"
+              ],
+              "country": [
+                "79adb2a2fce5c6ba215fe5f27f532d4e7edbac4b6a5e09e1ef3a08084a904621"
+              ],
+              "external_id": [
+                "4665d16a014b4948daf902f3499321ed9682410ace15861e8a4b789c2441cf19"
+              ]
+            },
+            "custom_data": {
+              "lead_event_source": "Brightpath funnel",
+              "content_name": "Newsletter import"
+            },
+            "event_source_url": "https://coastline-smile.example/offer/whitening"
+          }
+        ],
+        "test_event_code": "TEST48213"
+      },
+      "validation": {
+        "ok": false,
+        "errors": [
+          "event_time is 10 days old; Meta rejects events older than 7 days",
+          "website events need client_user_agent"
+        ],
+        "warnings": [],
+        "match": {
+          "score": 4.5,
+          "grade": "OK",
+          "have": [
+            "email",
+            "external_id",
+            "first + last name"
+          ],
+          "missing": [
+            {
+              "key": "phone",
+              "adds": 2.5,
+              "fix": "ask for phone on the form and map it, with country code"
+            },
+            {
+              "key": "click ID (fbc)",
+              "adds": 1.5,
+              "fix": "capture fbclid from the landing page URL in a hidden form field"
+            },
+            {
+              "key": "IP + user agent",
+              "adds": 0.75,
+              "fix": "capture both on the form submit"
+            },
+            {
+              "key": "browser ID (fbp)",
+              "adds": 0.5,
+              "fix": "read the _fbp cookie into a hidden form field"
+            },
+            {
+              "key": "city, state, zip",
+              "adds": 0.25,
+              "fix": "map the address fields"
+            }
+          ],
+          "explanation": "OK (4.5/10): has email, external_id, first + last name. Biggest gain: add phone (+2.5)."
+        }
+      },
+      "outcome": {
+        "status": "dead_lettered",
+        "note": "validate: event_time is 10 days old; Meta rejects events older than 7 days; website events need client_user_agent"
+      }
+    },
+    {
+      "id": "evt_1007_lead",
+      "type": "lead.created",
+      "raw": {
+        "event_id": "evt_1007_lead",
+        "type": "lead.created",
+        "timestamp": "2026-12-30T12:30:00Z",
+        "contact": {
+          "id": "c_1007",
+          "first_name": "Dana",
+          "last_name": "Brooks",
+          "email": "dana.brooks@example.com",
+          "phone": "6195550107",
+          "city": "El Cajon",
+          "state": "CA",
+          "postal_code": "92020",
+          "country": "US"
+        },
+        "form": "Whitening offer form",
+        "attribution": {
+          "fbclid": "IwAR1demoDanaBrooks",
+          "landing_at": "2026-12-30T12:25:00Z",
+          "fbp": "fb.1.1798633500000.1212121212",
+          "ip": "198.51.100.70",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+          "landing_page": "https://coastline-smile.example/offer/whitening",
+          "pixel_event_id": "lead.c_1007.1798633800",
+          "utm_source": "facebook",
+          "utm_medium": "paid_social",
+          "utm_campaign": "dec_whitening"
+        },
+        "location": {
+          "id": "loc_bp_coastline",
+          "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+        }
+      },
+      "normalized": {
+        "em": "dana.brooks@example.com",
+        "ph": "16195550107",
+        "fn": "dana",
+        "ln": "brooks",
+        "ct": "elcajon",
+        "st": "ca",
+        "zp": "92020",
+        "country": "us",
+        "external_id": "c_1007"
+      },
+      "capi": {
+        "data": [
+          {
+            "event_name": "Lead",
+            "event_time": 1798633800,
+            "event_id": "lead.c_1007.1798633800",
+            "action_source": "website",
+            "user_data": {
+              "em": [
+                "260e0dd27062af317eb044712105745f10c4ee90a6c99a42dd7475c4d4b4c0b3"
+              ],
+              "ph": [
+                "d79ced5e575899700405e916172562bf9dafb65d69637bd7b151ea7c76d9748a"
+              ],
+              "fn": [
+                "2c9e0a2585dc7406589a3724f0027811506e0f133726303a15d6779d532a2573"
+              ],
+              "ln": [
+                "27a0f645e20497a65f997aef769b2c72324d983a92faac73e9cd467173466641"
+              ],
+              "ct": [
+                "675424c3335e646a0bd4adec867f87f9b555e73bb27b507083fbc57bb2830cba"
+              ],
+              "st": [
+                "6959097001d10501ac7d54c0bdb8db61420f658f2922cc26e46d536119a31126"
+              ],
+              "zp": [
+                "34d6253680a6f22f3425439b50e2ef4d50269259c9c769ea91ad87c8cfe91487"
+              ],
+              "country": [
+                "79adb2a2fce5c6ba215fe5f27f532d4e7edbac4b6a5e09e1ef3a08084a904621"
+              ],
+              "external_id": [
+                "61579fcd51d2323a9e051438b07fb510c90d2deb66a0c1fce1544436bcb60930"
+              ],
+              "client_ip_address": "198.51.100.70",
+              "client_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+              "fbp": "fb.1.1798633500000.1212121212",
+              "fbc": "fb.1.1798633500000.IwAR1demoDanaBrooks"
+            },
+            "custom_data": {
+              "lead_event_source": "Brightpath funnel",
+              "content_name": "Whitening offer form"
+            },
+            "event_source_url": "https://coastline-smile.example/offer/whitening"
+          }
+        ],
+        "test_event_code": "TEST48213"
+      },
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "match": {
+          "score": 10.0,
+          "grade": "Great",
+          "have": [
+            "email",
+            "phone",
+            "click ID (fbc)",
+            "external_id",
+            "IP + user agent",
+            "browser ID (fbp)",
+            "first + last name",
+            "city, state, zip"
+          ],
+          "missing": [],
+          "explanation": "Great (10.0/10): has email, phone, click ID (fbc), external_id, IP + user agent, browser ID (fbp), first + last name, city, state, zip."
+        }
+      },
+      "outcome": {
+        "status": "sent",
+        "note": "Lead match 10.0/10"
+      }
+    },
+    {
+      "id": "evt_1008_appt",
+      "type": "appointment.booked",
+      "raw": {
+        "event_id": "evt_1008_appt",
+        "type": "appointment.booked",
+        "timestamp": "2026-12-29T09:20:00Z",
+        "contact": {
+          "id": "c_1008",
+          "first_name": "Chris",
+          "last_name": "Young",
+          "email": "chris.young@example.com",
+          "phone": null,
+          "city": "Santee",
+          "state": "CA",
+          "postal_code": "92071",
+          "country": "US"
+        },
+        "appointment": {
+          "id": "apt_7008",
+          "calendar": "New patient consult",
+          "start": "2027-01-06T17:00:00Z",
+          "status": "cancelled",
+          "source": "booking_widget",
+          "page_url": "https://coastline-smile.example/new-patient/book"
+        },
+        "location": {
+          "id": "loc_bp_coastline",
+          "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+        }
+      },
+      "skipped": "appointment was cancelled",
+      "outcome": {
+        "status": "ignored",
+        "note": "appointment was cancelled"
+      }
+    },
+    {
+      "id": "evt_1008_lead",
+      "type": "lead.created",
+      "raw": {
+        "event_id": "evt_1008_lead",
+        "type": "lead.created",
+        "timestamp": "2026-12-29T09:00:00Z",
+        "contact": {
+          "id": "c_1008",
+          "first_name": "Chris",
+          "last_name": "Young",
+          "email": "chris.young@example.com",
+          "phone": null,
+          "city": "Santee",
+          "state": "CA",
+          "postal_code": "92071",
+          "country": "US"
+        },
+        "form": "New patient form",
+        "attribution": {
+          "ip": "203.0.113.80",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+          "landing_page": "https://coastline-smile.example/new-patient",
+          "pixel_event_id": "lead.c_1008.1798536000",
+          "utm_source": "google",
+          "utm_medium": "organic"
+        },
+        "location": {
+          "id": "loc_bp_coastline",
+          "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+        }
+      },
+      "normalized": {
+        "em": "chris.young@example.com",
+        "ph": null,
+        "fn": "chris",
+        "ln": "young",
+        "ct": "santee",
+        "st": "ca",
+        "zp": "92071",
+        "country": "us",
+        "external_id": "c_1008"
+      },
+      "capi": {
+        "data": [
+          {
+            "event_name": "Lead",
+            "event_time": 1798534800,
+            "event_id": "lead.c_1008.1798536000",
+            "action_source": "website",
+            "user_data": {
+              "em": [
+                "381a94d1d2a305a3e22a68e9712ad0d1dd493a654eaa31afb49951511b949b06"
+              ],
+              "fn": [
+                "5d7f15f2fce8ddb2dbef5c38be896c238ba7e0a432e396759030a853fa6b1151"
+              ],
+              "ln": [
+                "dbba921ce20510210ee7db98e000ee32d0e17f5e93105707acc498d6f8ef5a7e"
+              ],
+              "ct": [
+                "bc85a3bfb23dd4e60d4796ccca81a73df14b264807159c8eae0894853afb0e9b"
+              ],
+              "st": [
+                "6959097001d10501ac7d54c0bdb8db61420f658f2922cc26e46d536119a31126"
+              ],
+              "zp": [
+                "4802af771e460c04143793142b5d43ac4a7cd133b08809b6d6a0122ed8e49bf7"
+              ],
+              "country": [
+                "79adb2a2fce5c6ba215fe5f27f532d4e7edbac4b6a5e09e1ef3a08084a904621"
+              ],
+              "external_id": [
+                "3b2f4e2c977d5e3edacdef9fc1f21b7c322b27a83a71d9decb615016c09fe37c"
+              ],
+              "client_ip_address": "203.0.113.80",
+              "client_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+            },
+            "custom_data": {
+              "lead_event_source": "Brightpath funnel",
+              "content_name": "New patient form"
+            },
+            "event_source_url": "https://coastline-smile.example/new-patient"
+          }
+        ],
+        "test_event_code": "TEST48213"
+      },
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "match": {
+          "score": 5.5,
+          "grade": "OK",
+          "have": [
+            "email",
+            "external_id",
+            "IP + user agent",
+            "first + last name",
+            "city, state, zip"
+          ],
+          "missing": [
+            {
+              "key": "phone",
+              "adds": 2.5,
+              "fix": "ask for phone on the form and map it, with country code"
+            },
+            {
+              "key": "click ID (fbc)",
+              "adds": 1.5,
+              "fix": "capture fbclid from the landing page URL in a hidden form field"
+            },
+            {
+              "key": "browser ID (fbp)",
+              "adds": 0.5,
+              "fix": "read the _fbp cookie into a hidden form field"
+            }
+          ],
+          "explanation": "OK (5.5/10): has email, external_id, IP + user agent, first + last name, city, state, zip. Biggest gain: add phone (+2.5)."
+        }
+      },
+      "outcome": {
+        "status": "sent",
+        "note": "Lead match 5.5/10"
+      }
+    },
+    {
+      "id": "evt_1009_lead",
+      "type": "lead.created",
+      "raw": {
+        "event_id": "evt_1009_lead",
+        "type": "lead.created",
+        "timestamp": "2026-12-30T17:50:00Z",
+        "contact": {
+          "id": "c_1009",
+          "first_name": "Pat",
+          "last_name": "Gray",
+          "email": "pat.gray@example.com",
+          "phone": null,
+          "city": null,
+          "state": null,
+          "postal_code": null,
+          "country": "US"
+        },
+        "attribution": {
+          "ip": "203.0.113.90",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+          "landing_page": "https://coastline-smile.example/new-patient",
+          "pixel_event_id": "lead.c_1009.1798653000"
+        },
+        "location": {
+          "id": "loc_bp_coastline",
+          "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+        }
+      },
+      "normalized": {
+        "em": "pat.gray@example.com",
+        "ph": null,
+        "fn": "pat",
+        "ln": "gray",
+        "ct": null,
+        "st": null,
+        "zp": null,
+        "country": "us",
+        "external_id": "c_1009"
+      },
+      "capi": {
+        "data": [
+          {
+            "event_name": "Lead",
+            "event_time": 1798653000,
+            "event_id": "lead.c_1009.1798653000",
+            "action_source": "website",
+            "user_data": {
+              "em": [
+                "1e6d24eb60b1b4a4606cae0fcafaef52db7b1891b696a20e5c0f09745f554884"
+              ],
+              "fn": [
+                "68d753f055b1a15b39499fdbbe86d614f986d0e50e62817b38e86b20a0935f82"
+              ],
+              "ln": [
+                "0e92d69f9b951b18299f34b2e53dbba7e9ad0b070883c040c0fcc1f74e1985ef"
+              ],
+              "country": [
+                "79adb2a2fce5c6ba215fe5f27f532d4e7edbac4b6a5e09e1ef3a08084a904621"
+              ],
+              "external_id": [
+                "e66b81e84b79f2df96d72b1504e030361493ec723ac4dc5b0d7a84e2943c15d6"
+              ],
+              "client_ip_address": "203.0.113.90",
+              "client_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+            },
+            "custom_data": {
+              "lead_event_source": "Brightpath funnel"
+            },
+            "event_source_url": "https://coastline-smile.example/new-patient"
+          }
+        ],
+        "test_event_code": "TEST48213"
+      },
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "match": {
+          "score": 5.25,
+          "grade": "OK",
+          "have": [
+            "email",
+            "external_id",
+            "IP + user agent",
+            "first + last name"
+          ],
+          "missing": [
+            {
+              "key": "phone",
+              "adds": 2.5,
+              "fix": "ask for phone on the form and map it, with country code"
+            },
+            {
+              "key": "click ID (fbc)",
+              "adds": 1.5,
+              "fix": "capture fbclid from the landing page URL in a hidden form field"
+            },
+            {
+              "key": "browser ID (fbp)",
+              "adds": 0.5,
+              "fix": "read the _fbp cookie into a hidden form field"
+            },
+            {
+              "key": "city, state, zip",
+              "adds": 0.25,
+              "fix": "map the address fields"
+            }
+          ],
+          "explanation": "OK (5.25/10): has email, external_id, IP + user agent, first + last name. Biggest gain: add phone (+2.5)."
+        }
+      },
+      "outcome": {
+        "status": "bad_signature",
+        "note": "HMAC does not match the body"
+      }
+    },
+    {
+      "id": "evt_1010_lead",
+      "type": "lead.created",
+      "raw": {
+        "event_id": "evt_1010_lead",
+        "type": "lead.created",
+        "timestamp": "2026-12-30T17:52:00Z",
+        "contact": {
+          "id": "c_1010",
+          "first_name": "Lee",
+          "last_name": "Park",
+          "email": "lee.park@example.com",
+          "phone": null,
+          "city": null,
+          "state": null,
+          "postal_code": null,
+          "country": "US"
+        },
+        "attribution": {
+          "ip": "203.0.113.91",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+          "landing_page": "https://coastline-smile.example/new-patient",
+          "pixel_event_id": "lead.c_1010.1798653120"
+        },
+        "location": {
+          "id": "loc_bp_coastline",
+          "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+        }
+      },
+      "normalized": {
+        "em": "lee.park@example.com",
+        "ph": null,
+        "fn": "lee",
+        "ln": "park",
+        "ct": null,
+        "st": null,
+        "zp": null,
+        "country": "us",
+        "external_id": "c_1010"
+      },
+      "capi": {
+        "data": [
+          {
+            "event_name": "Lead",
+            "event_time": 1798653120,
+            "event_id": "lead.c_1010.1798653120",
+            "action_source": "website",
+            "user_data": {
+              "em": [
+                "c15a354ee8ad75152572bb66fdff07ab349eb3f709328ccfa4d19cbfc8d14b0a"
+              ],
+              "fn": [
+                "1508b697895abf03d55c3841f59236ab92c9ba6ba89795c8337fcf392fdee8b4"
+              ],
+              "ln": [
+                "4d3971de62245c94cd3dd8d4d3a72b8ff527d902832eedc8529a9717a969f1d1"
+              ],
+              "country": [
+                "79adb2a2fce5c6ba215fe5f27f532d4e7edbac4b6a5e09e1ef3a08084a904621"
+              ],
+              "external_id": [
+                "0491b7abb9582e50b1668f9e1f17ba3ed312b3e2ef6701d5adec35fcd531d21a"
+              ],
+              "client_ip_address": "203.0.113.91",
+              "client_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+            },
+            "custom_data": {
+              "lead_event_source": "Brightpath funnel"
+            },
+            "event_source_url": "https://coastline-smile.example/new-patient"
+          }
+        ],
+        "test_event_code": "TEST48213"
+      },
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "match": {
+          "score": 5.25,
+          "grade": "OK",
+          "have": [
+            "email",
+            "external_id",
+            "IP + user agent",
+            "first + last name"
+          ],
+          "missing": [
+            {
+              "key": "phone",
+              "adds": 2.5,
+              "fix": "ask for phone on the form and map it, with country code"
+            },
+            {
+              "key": "click ID (fbc)",
+              "adds": 1.5,
+              "fix": "capture fbclid from the landing page URL in a hidden form field"
+            },
+            {
+              "key": "browser ID (fbp)",
+              "adds": 0.5,
+              "fix": "read the _fbp cookie into a hidden form field"
+            },
+            {
+              "key": "city, state, zip",
+              "adds": 0.25,
+              "fix": "map the address fields"
+            }
+          ],
+          "explanation": "OK (5.25/10): has email, external_id, IP + user agent, first + last name. Biggest gain: add phone (+2.5)."
+        }
+      },
+      "outcome": {
+        "status": "unsupported_media_type",
+        "note": "Content-Type must be application/json, got 'application/x-www-form-urlencoded'"
+      }
+    },
+    {
+      "id": "evt_1011_lead",
+      "type": "lead.created",
+      "raw": {
+        "type": "lead.created",
+        "timestamp": "2026-12-30T17:55:00Z",
+        "contact": {
+          "first_name": "No",
+          "last_name": "Id",
+          "email": "no.id@example.com"
+        },
+        "location": {
+          "id": "loc_bp_coastline",
+          "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+        }
+      },
+      "error": "cannot map: missing 'id'",
+      "outcome": {
+        "status": "missing_fields",
+        "note": "['event_id', 'contact.id']"
+      }
+    }
+  ],
+  "doctor": [
+    {
+      "at": "2026-12-24T09:40:00Z",
+      "source": "workflow",
+      "event_id": null,
+      "attempt": 1,
+      "note": "from the CRM workflow audit log",
+      "status": null,
+      "category": "workflow_stopped",
+      "severity": "high",
+      "title": "CRM workflow stopped sending webhooks",
+      "fix": "The workflow was unpublished or its trigger filter changed. Re-publish it and replay the missed contacts from the CRM (bulk action -> add to workflow), then compare counts with the CRM report."
+    },
+    {
+      "at": "2026-12-26T03:12:00Z",
+      "source": "crm_webhook",
+      "event_id": "evt_0931_lead",
+      "attempt": 3,
+      "note": "receiver redeploy",
+      "status": null,
+      "category": "receiver_down",
+      "severity": "high",
+      "title": "Receiver unreachable or erroring",
+      "fix": "The endpoint did not answer (deploy, crash or timeout). The CRM retries a few times and then gives up: check the uptime monitor, fix the receiver, then re-send the failed deliveries from the CRM's webhook history."
+    },
+    {
+      "at": "2026-12-26T14:05:00Z",
+      "source": "crm_webhook",
+      "event_id": "evt_0950_lead",
+      "attempt": 1,
+      "note": "answered after 12.4 s; CRM timeout is 10 s",
+      "status": 200,
+      "category": "ok",
+      "severity": "none",
+      "title": "OK",
+      "fix": ""
+    },
+    {
+      "at": "2026-12-26T14:05:10Z",
+      "source": "crm_webhook",
+      "event_id": "evt_0950_lead",
+      "attempt": 2,
+      "note": "CRM retry",
+      "status": 200,
+      "category": "retry_duplicate",
+      "severity": "low",
+      "title": "CRM retried an event that was already processed",
+      "fix": "The first delivery succeeded but the CRM did not get the answer in time and retried. Idempotency by event id stopped a double send. Keep the handler fast (answer first, process in the background) to cut retries."
+    },
+    {
+      "at": "2026-12-26T16:20:00Z",
+      "source": "crm_webhook",
+      "event_id": "evt_0957_lead",
+      "attempt": 1,
+      "note": "secret rotated in the CRM only",
+      "status": 401,
+      "category": "bad_signature",
+      "severity": "high",
+      "title": "Signature check failed",
+      "fix": "The shared secret in the CRM webhook header and WEBHOOK_SECRET on the receiver differ (usually rotated on one side only), or something rewrote the body in transit. Update the secret in both places; never turn the check off."
+    },
+    {
+      "at": "2026-12-27T08:00:00Z",
+      "source": "sms",
+      "event_id": "apt_6990",
+      "attempt": 1,
+      "note": "appointment reminder SMS",
+      "status": 400,
+      "category": "sms_unregistered",
+      "severity": "high",
+      "title": "SMS blocked: sending number not registered for A2P 10DLC",
+      "fix": "Carriers block texts from US numbers without an approved A2P 10DLC brand + campaign. Register (or finish vetting) the brand and campaign in the CRM's phone settings, attach this number to it, and pause the SMS step until it is approved; send the confirmation by email meanwhile."
+    },
+    {
+      "at": "2026-12-27T11:30:00Z",
+      "source": "capi",
+      "event_id": "purchase_opp_4980",
+      "attempt": 1,
+      "note": "sent by an older Make scenario",
+      "status": 400,
+      "category": "purchase_params",
+      "severity": "high",
+      "title": "Purchase sent without value or currency",
+      "fix": "Map the opportunity value and the location's currency into the webhook, or set a default currency in the mapping."
+    },
+    {
+      "at": "2026-12-28T10:02:00Z",
+      "source": "crm_webhook",
+      "event_id": "evt_0988_lead",
+      "attempt": 1,
+      "note": "lead from a quiz funnel that only passes the cookie",
+      "status": 200,
+      "category": "weak_match",
+      "severity": "medium",
+      "title": "Sent, but weak match keys (0.5/10)",
+      "fix": "Meta can match few people from this event. Poor (0.5/10): has browser ID (fbp). Biggest gain: add email (+3.0)."
+    },
+    {
+      "at": "2026-12-30T18:00:30Z",
+      "source": "capi",
+      "event_id": "lead.c_1001.1798390811",
+      "attempt": 1,
+      "note": null,
+      "status": 200,
+      "category": "ok",
+      "severity": "none",
+      "title": "Delivered to Meta",
+      "fix": ""
+    },
+    {
+      "at": "2026-12-30T18:00:30Z",
+      "source": "crm_webhook",
+      "event_id": "evt_1001_lead",
+      "attempt": 1,
+      "note": null,
+      "status": 200,
+      "category": "ok",
+      "severity": "none",
+      "title": "OK",
+      "fix": ""
+    },
+    {
+      "at": "2026-12-30T18:01:00Z",
+      "source": "capi",
+      "event_id": "schedule.c_1001.1798391200",
+      "attempt": 1,
+      "note": null,
+      "status": 200,
+      "category": "ok",
+      "severity": "none",
+      "title": "Delivered to Meta",
+      "fix": ""
+    },
+    {
+      "at": "2026-12-30T18:01:00Z",
+      "source": "crm_webhook",
+      "event_id": "evt_1001_appt",
+      "attempt": 1,
+      "note": null,
+      "status": 200,
+      "category": "ok",
+      "severity": "none",
+      "title": "OK",
+      "fix": ""
+    },
+    {
+      "at": "2026-12-30T18:01:30Z",
+      "source": "capi",
+      "event_id": "lead.c_1002.1798471230",
+      "attempt": 1,
+      "note": null,
+      "status": 200,
+      "category": "ok",
+      "severity": "none",
+      "title": "Delivered to Meta",
+      "fix": ""
+    },
+    {
+      "at": "2026-12-30T18:01:30Z",
+      "source": "crm_webhook",
+      "event_id": "evt_1002_lead",
+      "attempt": 1,
+      "note": null,
+      "status": 200,
+      "category": "ok",
+      "severity": "none",
+      "title": "OK",
+      "fix": ""
+    },
+    {
+      "at": "2026-12-30T18:02:00Z",
+      "source": "crm_webhook",
+      "event_id": "evt_1002_lead",
+      "attempt": 2,
+      "note": null,
+      "status": 200,
+      "category": "retry_duplicate",
+      "severity": "low",
+      "title": "CRM retried an event that was already processed",
+      "fix": "The first delivery succeeded but the CRM did not get the answer in time and retried. Idempotency by event id stopped a double send. Keep the handler fast (answer first, process in the background) to cut retries."
+    },
+    {
+      "at": "2026-12-30T18:02:30Z",
+      "source": "capi",
+      "event_id": "lead.c_1003.1798484405",
+      "attempt": 1,
+      "note": null,
+      "status": 200,
+      "category": "ok",
+      "severity": "none",
+      "title": "Delivered to Meta",
+      "fix": ""
+    },
+    {
+      "at": "2026-12-30T18:02:30Z",
+      "source": "crm_webhook",
+      "event_id": "evt_1003_lead",
+      "attempt": 1,
+      "note": null,
+      "status": 200,
+      "category": "ok",
+      "severity": "none",
+      "title": "OK",
+      "fix": ""
+    },
+    {
+      "at": "2026-12-30T18:03:00Z",
+      "source": "capi",
+      "event_id": "lead.c_1004.1798553400",
+      "attempt": 1,
+      "note": null,
+      "status": 200,
+      "category": "ok",
+      "severity": "none",
+      "title": "Delivered to Meta",
+      "fix": ""
+    },
+    {
+      "at": "2026-12-30T18:03:00Z",
+      "source": "crm_webhook",
+      "event_id": "evt_1004_lead",
+      "attempt": 1,
+      "note": null,
+      "status": 200,
+      "category": "ok",
+      "severity": "none",
+      "title": "OK",
+      "fix": ""
+    },
+    {
+      "at": "2026-12-30T18:03:30Z",
+      "source": "capi",
+      "event_id": "schedule_c_1004",
+      "attempt": 1,
+      "note": null,
+      "status": 429,
+      "category": "rate_limited",
+      "severity": "medium",
+      "title": "Meta rate limit hit",
+      "fix": "Too many calls in a short time. Back off with exponential retry (respect Retry-After), batch events (up to 1,000 per request) instead of one call per event; failed events are in the dead-letter queue, so replay them later."
+    },
+    {
+      "at": "2026-12-30T18:03:30Z",
+      "source": "crm_webhook",
+      "event_id": "evt_1004_appt",
+      "attempt": 1,
+      "note": null,
+      "status": 202,
+      "category": "parked_for_replay",
+      "severity": "low",
+      "title": "Parked in the dead-letter queue",
+      "fix": "Meta call failed (HTTP 429 code 4: Application request limit reached); see the Meta error on the line above. Replay once fixed."
+    },
+    {
+      "at": "2026-12-30T18:04:00Z",
+      "source": "capi",
+      "event_id": "lead.c_1005.1798652700",
+      "attempt": 1,
+      "note": null,
+      "status": 200,
+      "category": "ok",
+      "severity": "none",
+      "title": "Delivered to Meta",
+      "fix": ""
+    },
+    {
+      "at": "2026-12-30T18:04:00Z",
+      "source": "crm_webhook",
+      "event_id": "evt_1005_lead",
+      "attempt": 1,
+      "note": null,
+      "status": 200,
+      "category": "ok",
+      "severity": "none",
+      "title": "OK",
+      "fix": ""
+    },
+    {
+      "at": "2026-12-30T18:04:30Z",
+      "source": "crm_webhook",
+      "event_id": "evt_1006_lead",
+      "attempt": 1,
+      "note": null,
+      "status": 202,
+      "category": "event_too_old",
+      "severity": "medium",
+      "title": "Event too old for Meta",
+      "fix": "Meta rejects events older than 7 days; this one cannot be sent. Find why it was delayed."
+    },
+    {
+      "at": "2026-12-30T18:05:00Z",
+      "source": "capi",
+      "event_id": "lead.c_1007.1798633800",
+      "attempt": 1,
+      "note": null,
+      "status": 400,
+      "category": "expired_token",
+      "severity": "high",
+      "title": "Meta access token expired or revoked",
+      "fix": "Generate a System User access token in Business Manager (does not expire like a personal token), give the system user access to this dataset/pixel, put it in META_ACCESS_TOKEN, then replay the dead-letter queue."
+    },
+    {
+      "at": "2026-12-30T18:05:00Z",
+      "source": "crm_webhook",
+      "event_id": "evt_1007_lead",
+      "attempt": 1,
+      "note": null,
+      "status": 202,
+      "category": "parked_for_replay",
+      "severity": "low",
+      "title": "Parked in the dead-letter queue",
+      "fix": "Meta call failed (HTTP 400 code 190: Error validating access token: Session has expired); see the Meta error on the line above. Replay once fixed."
+    },
+    {
+      "at": "2026-12-30T18:05:30Z",
+      "source": "capi",
+      "event_id": "lead.c_1008.1798536000",
+      "attempt": 1,
+      "note": null,
+      "status": 200,
+      "category": "ok",
+      "severity": "none",
+      "title": "Delivered to Meta",
+      "fix": ""
+    },
+    {
+      "at": "2026-12-30T18:05:30Z",
+      "source": "crm_webhook",
+      "event_id": "evt_1008_lead",
+      "attempt": 1,
+      "note": null,
+      "status": 200,
+      "category": "ok",
+      "severity": "none",
+      "title": "OK",
+      "fix": ""
+    },
+    {
+      "at": "2026-12-30T18:06:00Z",
+      "source": "crm_webhook",
+      "event_id": "evt_1008_appt",
+      "attempt": 1,
+      "note": null,
+      "status": 200,
+      "category": "ignored",
+      "severity": "none",
+      "title": "Not sent on purpose",
+      "fix": "appointment was cancelled"
+    },
+    {
+      "at": "2026-12-30T18:06:30Z",
+      "source": "capi",
+      "event_id": "purchase_opp_5001",
+      "attempt": 1,
+      "note": null,
+      "status": 200,
+      "category": "ok",
+      "severity": "none",
+      "title": "Delivered to Meta",
+      "fix": ""
+    },
+    {
+      "at": "2026-12-30T18:06:30Z",
+      "source": "crm_webhook",
+      "event_id": "evt_1001_won",
+      "attempt": 1,
+      "note": null,
+      "status": 200,
+      "category": "ok",
+      "severity": "none",
+      "title": "OK",
+      "fix": ""
+    },
+    {
+      "at": "2026-12-30T18:07:00Z",
+      "source": "crm_webhook",
+      "event_id": "evt_1003_won",
+      "attempt": 1,
+      "note": null,
+      "status": 202,
+      "category": "purchase_params",
+      "severity": "high",
+      "title": "Purchase held: value or currency missing",
+      "fix": "The CRM opportunity has no value or currency. Fill the opportunity value and set the location currency, then replay."
+    },
+    {
+      "at": "2026-12-30T18:07:30Z",
+      "source": "crm_webhook",
+      "event_id": null,
+      "attempt": 1,
+      "note": null,
+      "status": 401,
+      "category": "bad_signature",
+      "severity": "high",
+      "title": "Signature check failed",
+      "fix": "The shared secret in the CRM webhook header and WEBHOOK_SECRET on the receiver differ (usually rotated on one side only), or something rewrote the body in transit. Update the secret in both places; never turn the check off."
+    },
+    {
+      "at": "2026-12-30T18:08:00Z",
+      "source": "crm_webhook",
+      "event_id": null,
+      "attempt": 1,
+      "note": null,
+      "status": 415,
+      "category": "wrong_content_type",
+      "severity": "high",
+      "title": "Wrong Content-Type (application/x-www-form-urlencoded)",
+      "fix": "The webhook action sends form data. In the CRM workflow's Custom Webhook action set the body to JSON / Content-Type application/json (in n8n or Make: HTTP request body type JSON)."
+    },
+    {
+      "at": "2026-12-30T18:08:30Z",
+      "source": "crm_webhook",
+      "event_id": null,
+      "attempt": 1,
+      "note": null,
+      "status": 422,
+      "category": "missing_fields",
+      "severity": "high",
+      "title": "Required fields missing: event_id, contact.id",
+      "fix": "The webhook body template lost these fields (often after the workflow was copied to a new sub-account). Re-map {{contact.id}}, {{event_id}} and the timestamp in the Custom Webhook action."
+    },
+    {
+      "at": "2026-12-30T18:28:30Z",
+      "source": "capi",
+      "event_id": "schedule_c_1004",
+      "attempt": 1,
+      "note": null,
+      "status": 200,
+      "category": "ok",
+      "severity": "none",
+      "title": "Delivered to Meta",
+      "fix": ""
+    },
+    {
+      "at": "2026-12-30T18:28:30Z",
+      "source": "capi",
+      "event_id": "lead.c_1007.1798633800",
+      "attempt": 1,
+      "note": null,
+      "status": 200,
+      "category": "ok",
+      "severity": "none",
+      "title": "Delivered to Meta",
+      "fix": ""
+    }
+  ],
+  "doctor_summary": {
+    "workflow_stopped": 1,
+    "receiver_down": 1,
+    "retry_duplicate": 2,
+    "bad_signature": 2,
+    "sms_unregistered": 1,
+    "purchase_params": 2,
+    "weak_match": 1,
+    "rate_limited": 1,
+    "event_too_old": 1,
+    "expired_token": 1,
+    "wrong_content_type": 1,
+    "missing_fields": 1
+  },
+  "slack_alert": ":rotating_light: 10 high-severity delivery problems\n• CRM workflow stopped sending webhooks: The workflow was unpublished or its trigger filter changed. Re-publish it and replay the missed contacts from the CRM (bulk action -> add to workflow), then compare counts with the\n• Receiver unreachable or erroring: The endpoint did not answer (deploy, crash or timeout). The CRM retries a few times and then gives up: check the uptime monitor, fix the receiver, then re-send the failed deliverie\n• Signature check failed: The shared secret in the CRM webhook header and WEBHOOK_SECRET on the receiver differ (usually rotated on one side only), or something rewrote the body in transit. Update the secre\n• SMS blocked: sending number not registered for A2P 10DLC: Carriers block texts from US numbers without an approved A2P 10DLC brand + campaign. Register (or finish vetting) the brand and campaign in the CRM's phone settings, attach this nu\n• Purchase sent without value or currency: Map the opportunity value and the location's currency into the webhook, or set a default currency in the mapping.\n• Meta access token expired or revoked: Generate a System User access token in Business Manager (does not expire like a personal token), give the system user access to this dataset/pixel, put it in META_ACCESS_TOKEN, the\n• Wrong Content-Type (application/x-www-form-urlencoded): The webhook action sends form data. In the CRM workflow's Custom Webhook action set the body to JSON / Content-Type application/json (in n8n or Make: HTTP request body type JSON).\n• Required fields missing: event_id, contact.id: The webhook body template lost these fields (often after the workflow was copied to a new sub-account). Re-map {{contact.id}}, {{event_id}} and the timestamp in the Custom Webhook ",
+  "attribution": {
+    "contacts": [
+      {
+        "contact_id": "c_1006",
+        "name": "Kim Lee",
+        "lead_at": "2026-12-20T10:00:00Z",
+        "booked": false,
+        "won_value": 0.0,
+        "touches": 1,
+        "first_touch": "Email",
+        "first_campaign": "dec_news",
+        "last_touch": "Email",
+        "last_campaign": "dec_news",
+        "fbc": null
+      },
+      {
+        "contact_id": "c_1001",
+        "name": "John Doe",
+        "lead_at": "2026-12-27T17:00:11Z",
+        "booked": true,
+        "won_value": 1800.0,
+        "touches": 2,
+        "first_touch": "Google organic",
+        "first_campaign": "-",
+        "last_touch": "Meta ads",
+        "last_campaign": "dec_whitening",
+        "fbc": "fb.1.1798390680000.IwAR1demoJohnDoe"
+      },
+      {
+        "contact_id": "c_1002",
+        "name": "Maria Chen",
+        "lead_at": "2026-12-28T15:20:30Z",
+        "booked": false,
+        "won_value": 0.0,
+        "touches": 1,
+        "first_touch": "Meta organic",
+        "first_campaign": "profile_link",
+        "last_touch": "Meta organic",
+        "last_campaign": "profile_link",
+        "fbc": null
+      },
+      {
+        "contact_id": "c_1003",
+        "name": "Sam Patel",
+        "lead_at": "2026-12-28T19:00:05Z",
+        "booked": false,
+        "won_value": 2400.0,
+        "touches": 2,
+        "first_touch": "Meta ads",
+        "first_campaign": "dec_whitening",
+        "last_touch": "Google ads",
+        "last_campaign": "brand_search",
+        "fbc": "fb.1.1797933600000.IwAR1demoSamPatelA"
+      },
+      {
+        "contact_id": "c_1008",
+        "name": "Chris Young",
+        "lead_at": "2026-12-29T09:00:00Z",
+        "booked": false,
+        "won_value": 0.0,
+        "touches": 1,
+        "first_touch": "Google organic",
+        "first_campaign": "-",
+        "last_touch": "Google organic",
+        "last_campaign": "-",
+        "fbc": null
+      },
+      {
+        "contact_id": "c_1004",
+        "name": "Ana Ruiz",
+        "lead_at": "2026-12-29T14:10:00Z",
+        "booked": true,
+        "won_value": 0.0,
+        "touches": 1,
+        "first_touch": "Meta ads",
+        "first_campaign": "new_patient_offer",
+        "last_touch": "Meta ads",
+        "last_campaign": "new_patient_offer",
+        "fbc": "fb.1.1798552800000.IwAR1demoAnaRuiz"
+      },
+      {
+        "contact_id": "c_1007",
+        "name": "Dana Brooks",
+        "lead_at": "2026-12-30T12:30:00Z",
+        "booked": false,
+        "won_value": 0.0,
+        "touches": 1,
+        "first_touch": "Meta ads",
+        "first_campaign": "dec_whitening",
+        "last_touch": "Meta ads",
+        "last_campaign": "dec_whitening",
+        "fbc": "fb.1.1798633500000.IwAR1demoDanaBrooks"
+      },
+      {
+        "contact_id": "c_1005",
+        "name": "José Álvarez-Ortiz",
+        "lead_at": "2026-12-30T17:45:00Z",
+        "booked": false,
+        "won_value": 0.0,
+        "touches": 1,
+        "first_touch": "Meta ads",
+        "first_campaign": "new_patient_offer",
+        "last_touch": "Meta ads",
+        "last_campaign": "new_patient_offer",
+        "fbc": "fb.1.1798652400000.IwAR1demoJoseAlvarez"
+      }
+    ],
+    "first_touch": [
+      {
+        "channel": "Meta ads",
+        "leads": 4,
+        "booked": 1,
+        "won": 1,
+        "revenue": 2400.0
+      },
+      {
+        "channel": "Google organic",
+        "leads": 2,
+        "booked": 1,
+        "won": 1,
+        "revenue": 1800.0
+      },
+      {
+        "channel": "Email",
+        "leads": 1,
+        "booked": 0,
+        "won": 0,
+        "revenue": 0.0
+      },
+      {
+        "channel": "Meta organic",
+        "leads": 1,
+        "booked": 0,
+        "won": 0,
+        "revenue": 0.0
+      }
+    ],
+    "last_touch": [
+      {
+        "channel": "Google ads",
+        "leads": 1,
+        "booked": 0,
+        "won": 1,
+        "revenue": 2400.0
+      },
+      {
+        "channel": "Meta ads",
+        "leads": 4,
+        "booked": 2,
+        "won": 1,
+        "revenue": 1800.0
+      },
+      {
+        "channel": "Email",
+        "leads": 1,
+        "booked": 0,
+        "won": 0,
+        "revenue": 0.0
+      },
+      {
+        "channel": "Meta organic",
+        "leads": 1,
+        "booked": 0,
+        "won": 0,
+        "revenue": 0.0
+      },
+      {
+        "channel": "Google organic",
+        "leads": 1,
+        "booked": 0,
+        "won": 0,
+        "revenue": 0.0
+      }
+    ]
+  }
+}

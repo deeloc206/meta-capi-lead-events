@@ -1,0 +1,391 @@
+{
+  "name": "CRM events to Meta Conversions API",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "crm-events",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "id": "024530fa-b357-5bfd-8901-c88a2088c6a7",
+      "name": "CRM webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        200
+      ],
+      "webhookId": "5845cec4-695f-5a49-a726-7f9ee2c6e35f"
+    },
+    {
+      "parameters": {
+        "jsCode": "// HMAC check over \"<timestamp>.<raw body>\" and idempotency by CRM event id (needs NODE_FUNCTION_ALLOW_BUILTIN=crypto).\nconst crypto = require('crypto');\nconst seen = $getWorkflowStaticData('global'); seen.ids = seen.ids || {};\nconst out = [];\nfor (const item of $input.all()) {\n  const h = item.json.headers || {}, ct = (h['content-type'] || '').toLowerCase();\n  const raw = item.binary?.data ? Buffer.from(item.binary.data.data, 'base64').toString('utf8') : JSON.stringify(item.json.body);\n  const ts = h['x-brightpath-timestamp'] || '', sig = h['x-brightpath-signature'] || '';\n  const want = 'sha256=' + crypto.createHmac('sha256', $env.WEBHOOK_SECRET).update(ts + '.' + raw).digest('hex');\n  let verdict = 'ok', status = 200;\n  if (!ct.startsWith('application/json')) { verdict = 'unsupported_media_type'; status = 415; }\n  else if (!ts || Math.abs(Date.now() / 1000 - Number(ts)) > 300) { verdict = 'stale_timestamp'; status = 401; }\n  else if (sig.length !== want.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(want))) { verdict = 'bad_signature'; status = 401; }\n  let crm = null;\n  if (verdict === 'ok') { try { crm = JSON.parse(raw); } catch (e) { verdict = 'invalid_json'; status = 400; } }\n  if (crm && (!crm.event_id || !crm.type || !crm.contact?.id)) { verdict = 'missing_fields'; status = 422; }\n  if (crm && verdict === 'ok' && seen.ids[crm.event_id]) { verdict = 'duplicate'; status = 200; }\n  if (crm && verdict === 'ok') seen.ids[crm.event_id] = Date.now();\n  out.push({ json: { verdict, status, crm } });\n}\nreturn out;"
+      },
+      "id": "42cb5837-80bb-53b0-8e81-138e3c4b11ed",
+      "name": "Verify signature + dedupe",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.verdict }}",
+              "rightValue": "ok",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d7fd38cb-4828-599a-b6f2-8a2d12c471d5",
+      "name": "Accepted?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: $json.verdict }) }}",
+        "options": {
+          "responseCode": "={{ $json.status }}"
+        }
+      },
+      "id": "da9f76fe-681e-5b2f-bfa9-ac976b7f0b78",
+      "name": "Reply: rejected or duplicate",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\"status\":\"received\"}",
+        "options": {}
+      },
+      "id": "7026feb2-8e20-5a46-b1ae-19d256727fa7",
+      "name": "Reply: 200 received",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// CRM event -> Meta CAPI event. Same rules as capi/hashing.py and capi/events.py.\nconst crypto = require('crypto');\nconst sha = v => crypto.createHash('sha256').update(v, 'utf8').digest('hex');\nconst letters = v => (v || '').trim().toLowerCase().normalize('NFC').replace(/[^\\p{L}]/gu, '');\nconst phone = (v, cc = '1') => { if (!v) return null; let d = v.replace(/\\D/g, ''); if (!v.trim().startsWith('+') && cc === '1' && d.length === 10) d = '1' + d; return d.length >= 8 && d.length <= 15 ? d : null; };\nconst STATES = {\"alabama\": \"al\", \"alaska\": \"ak\", \"arizona\": \"az\", \"arkansas\": \"ar\", \"california\": \"ca\", \"colorado\": \"co\", \"connecticut\": \"ct\", \"delaware\": \"de\", \"florida\": \"fl\", \"georgia\": \"ga\", \"hawaii\": \"hi\", \"idaho\": \"id\", \"illinois\": \"il\", \"indiana\": \"in\", \"iowa\": \"ia\", \"kansas\": \"ks\", \"kentucky\": \"ky\", \"louisiana\": \"la\", \"maine\": \"me\", \"maryland\": \"md\", \"massachusetts\": \"ma\", \"michigan\": \"mi\", \"minnesota\": \"mn\", \"mississippi\": \"ms\", \"missouri\": \"mo\", \"montana\": \"mt\", \"nebraska\": \"ne\", \"nevada\": \"nv\", \"new hampshire\": \"nh\", \"new jersey\": \"nj\", \"new mexico\": \"nm\", \"new york\": \"ny\", \"north carolina\": \"nc\", \"north dakota\": \"nd\", \"ohio\": \"oh\", \"oklahoma\": \"ok\", \"oregon\": \"or\", \"pennsylvania\": \"pa\", \"rhode island\": \"ri\", \"south carolina\": \"sc\", \"south dakota\": \"sd\", \"tennessee\": \"tn\", \"texas\": \"tx\", \"utah\": \"ut\", \"vermont\": \"vt\", \"virginia\": \"va\", \"washington\": \"wa\", \"west virginia\": \"wv\", \"wisconsin\": \"wi\", \"wyoming\": \"wy\", \"district of columbia\": \"dc\"};\nconst MAP = { 'lead.created': 'Lead', 'appointment.booked': 'Schedule', 'deal.won': 'Purchase' };\nconst out = [];\nfor (const item of $input.all()) {\n  const crm = item.json.crm, c = crm.contact, a = crm.attribution || {}, name = MAP[crm.type];\n  if (!name || (name === 'Schedule' && crm.appointment?.status === 'cancelled')) { out.push({ json: { skip: true, reason: 'not mapped or cancelled', crm } }); continue; }\n  const norm = { em: (c.email || '').trim().toLowerCase() || null, ph: phone(c.phone), fn: letters(c.first_name) || null, ln: letters(c.last_name) || null,\n    ct: letters(c.city) || null, st: (s => s.length === 2 ? s : STATES[s] || null)((c.state || '').trim().toLowerCase()) || null, zp: ((c.postal_code || '').match(/^\\d{5}/) || [null])[0],\n    country: (c.country || '').trim().toLowerCase() || null, external_id: c.id };\n  const user_data = {};\n  for (const [k, v] of Object.entries(norm)) if (v) user_data[k] = [sha(v)];\n  if (a.ip) user_data.client_ip_address = a.ip;\n  if (a.user_agent) user_data.client_user_agent = a.user_agent;\n  if (a.fbp) user_data.fbp = a.fbp;\n  if (a.fbc) user_data.fbc = a.fbc; else if (a.fbclid && a.landing_at) user_data.fbc = `fb.1.${Date.parse(a.landing_at)}.${a.fbclid}`;\n  const src = name === 'Purchase' ? 'system_generated' : name === 'Schedule' && crm.appointment?.source !== 'booking_widget' ? 'phone_call' : 'website';\n  const event = { event_name: name, event_time: Math.floor(Date.parse(crm.timestamp) / 1000), action_source: src, user_data, custom_data: {},\n    event_id: name === 'Purchase' ? `purchase_${crm.opportunity?.id}` : (name === 'Lead' ? a.pixel_event_id : crm.appointment?.pixel_event_id) || `${name.toLowerCase()}_${c.id}` };\n  if (src === 'website') event.event_source_url = a.landing_page || crm.appointment?.page_url;\n  if (name === 'Purchase') { if (crm.opportunity?.value != null) event.custom_data.value = Number(crm.opportunity.value); if (crm.opportunity?.currency) event.custom_data.currency = String(crm.opportunity.currency).toUpperCase(); }\n  const errors = [];\n  if (name === 'Purchase' && (event.custom_data.value == null || !event.custom_data.currency)) errors.push('Purchase requires value and currency');\n  if (Date.now() / 1000 - event.event_time > 7 * 86400) errors.push('event older than 7 days');\n  if (src === 'website' && (!event.event_source_url || !user_data.client_user_agent)) errors.push('website event needs event_source_url and client_user_agent');\n  out.push({ json: { crm_event_id: crm.event_id, ok: errors.length === 0, errors: errors.join('; '),\n    graphBody: { data: [event], ...($env.META_TEST_EVENT_CODE ? { test_event_code: $env.META_TEST_EVENT_CODE } : {}) } } });\n}\nreturn out;"
+      },
+      "id": "d3510dab-e550-57b8-81f6-437890b16b39",
+      "name": "Normalize + hash (CAPI event)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "96d1fc98-4ae4-5c8f-83b7-30ce9588aebd",
+      "name": "Valid event?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $env.GRAPH_API_VERSION || 'v22.0' }}/{{ $env.META_PIXEL_ID }}/events",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ...$json.graphBody, access_token: $env.META_ACCESS_TOKEN }) }}",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "c136b4cd-60dd-55af-80b7-fea433294e17",
+      "name": "Meta CAPI: POST /events",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        -20
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.statusCode }}",
+              "rightValue": 400,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a2b8d4cb-180e-52ea-85c1-44cbb912ac16",
+      "name": "Graph error?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        -20
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.DLQ_SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "dead_letter"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "crm_event_id": "={{ $('Normalize + hash (CAPI event)').item.json.crm_event_id }}",
+            "stage": "={{ $json.statusCode ? 'graph' : 'validate' }}",
+            "error": "={{ $json.body?.error?.message || $('Normalize + hash (CAPI event)').item.json.errors }}",
+            "payload": "={{ JSON.stringify($('Normalize + hash (CAPI event)').item.json.graphBody) }}",
+            "created_at": "={{ $now.toISO() }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "14cdc06a-a6f8-511c-ab6f-cf7968be3d3f",
+      "name": "Dead letter: append row",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1760,
+        120
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.SLACK_ALERTS_CHANNEL }}"
+        },
+        "text": "=:rotating_light: CAPI event {{ $('Normalize + hash (CAPI event)').item.json.crm_event_id }} not sent: {{ $json.error }}. Parked in the dead-letter sheet for replay.",
+        "otherOptions": {}
+      },
+      "id": "afb8abf4-e104-5810-81a2-a0e5d92ac2be",
+      "name": "Slack: CAPI alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1980,
+        120
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "",
+          "name": "Slack"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "CRM webhook": {
+      "main": [
+        [
+          {
+            "node": "Verify signature + dedupe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify signature + dedupe": {
+      "main": [
+        [
+          {
+            "node": "Accepted?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Accepted?": {
+      "main": [
+        [
+          {
+            "node": "Reply: 200 received",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply: rejected or duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply: 200 received": {
+      "main": [
+        [
+          {
+            "node": "Normalize + hash (CAPI event)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize + hash (CAPI event)": {
+      "main": [
+        [
+          {
+            "node": "Valid event?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid event?": {
+      "main": [
+        [
+          {
+            "node": "Meta CAPI: POST /events",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Dead letter: append row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Meta CAPI: POST /events": {
+      "main": [
+        [
+          {
+            "node": "Graph error?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Graph error?": {
+      "main": [
+        [
+          {
+            "node": "Dead letter: append row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dead letter: append row": {
+      "main": [
+        [
+          {
+            "node": "Slack: CAPI alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

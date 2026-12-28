@@ -1,0 +1,32 @@
+{
+  "event_id": "evt_1003_lead",
+  "type": "lead.created",
+  "timestamp": "2026-12-28T19:00:05Z",
+  "contact": {
+    "id": "c_1003",
+    "first_name": "Sam",
+    "last_name": "Patel",
+    "email": "sam.patel@example.net",
+    "phone": "+1 858-555-0103",
+    "city": "La Jolla",
+    "state": "CA",
+    "postal_code": "92037",
+    "country": "US"
+  },
+  "form": "New patient form",
+  "attribution": {
+    "fbp": "fb.1.1798484400000.5566778899",
+    "ip": "203.0.113.33",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+    "landing_page": "https://coastline-smile.example/new-patient",
+    "pixel_event_id": "lead.c_1003.1798484405",
+    "utm_source": "google",
+    "utm_medium": "cpc",
+    "utm_campaign": "brand_search",
+    "gclid": "Cj0demoSamPatel"
+  },
+  "location": {
+    "id": "loc_bp_coastline",
+    "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+  }
+}

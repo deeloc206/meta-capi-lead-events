@@ -1,0 +1,33 @@
+{
+  "event_id": "evt_1004_lead",
+  "type": "lead.created",
+  "timestamp": "2026-12-29T14:10:00Z",
+  "contact": {
+    "id": "c_1004",
+    "first_name": "Ana",
+    "last_name": "Ruiz",
+    "email": "ana.ruiz@example.com",
+    "phone": "619.555.0104",
+    "city": "San Diego",
+    "state": "CA",
+    "postal_code": "92103",
+    "country": "US"
+  },
+  "form": "New patient form",
+  "attribution": {
+    "fbclid": "IwAR1demoAnaRuiz",
+    "landing_at": "2026-12-29T14:00:00Z",
+    "fbp": "fb.1.1798552800000.4433221100",
+    "ip": "198.51.100.41",
+    "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1",
+    "landing_page": "https://coastline-smile.example/new-patient",
+    "pixel_event_id": "lead.c_1004.1798553400",
+    "utm_source": "facebook",
+    "utm_medium": "paid_social",
+    "utm_campaign": "new_patient_offer"
+  },
+  "location": {
+    "id": "loc_bp_coastline",
+    "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+  }
+}

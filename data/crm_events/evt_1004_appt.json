@@ -1,0 +1,27 @@
+{
+  "event_id": "evt_1004_appt",
+  "type": "appointment.booked",
+  "timestamp": "2026-12-29T16:30:00Z",
+  "contact": {
+    "id": "c_1004",
+    "first_name": "Ana",
+    "last_name": "Ruiz",
+    "email": "ana.ruiz@example.com",
+    "phone": "619.555.0104",
+    "city": "San Diego",
+    "state": "CA",
+    "postal_code": "92103",
+    "country": "US"
+  },
+  "appointment": {
+    "id": "apt_7004",
+    "calendar": "New patient consult",
+    "start": "2027-01-05T18:00:00Z",
+    "status": "booked",
+    "source": "manual"
+  },
+  "location": {
+    "id": "loc_bp_coastline",
+    "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+  }
+}

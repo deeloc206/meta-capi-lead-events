@@ -1,0 +1,28 @@
+{
+  "event_id": "evt_1008_appt",
+  "type": "appointment.booked",
+  "timestamp": "2026-12-29T09:20:00Z",
+  "contact": {
+    "id": "c_1008",
+    "first_name": "Chris",
+    "last_name": "Young",
+    "email": "chris.young@example.com",
+    "phone": null,
+    "city": "Santee",
+    "state": "CA",
+    "postal_code": "92071",
+    "country": "US"
+  },
+  "appointment": {
+    "id": "apt_7008",
+    "calendar": "New patient consult",
+    "start": "2027-01-06T17:00:00Z",
+    "status": "cancelled",
+    "source": "booking_widget",
+    "page_url": "https://coastline-smile.example/new-patient/book"
+  },
+  "location": {
+    "id": "loc_bp_coastline",
+    "name": "Coastline Smile Studio (fictional client of Brightpath Media)"
+  }
+}

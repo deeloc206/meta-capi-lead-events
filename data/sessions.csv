@@ -1,0 +1,11 @@
+contact_id,ts,utm_source,utm_medium,utm_campaign,fbclid,gclid,landing_page
+c_1001,2026-12-20T18:00:00,google,organic,,,,https://coastline-smile.example/blog/whitening-cost
+c_1001,2026-12-27T16:58:00,facebook,paid_social,dec_whitening,IwAR1demoJohnDoe,,https://coastline-smile.example/offer/whitening
+c_1002,2026-12-28T15:10:00,instagram,social,profile_link,,,https://coastline-smile.example/offer/whitening
+c_1003,2026-12-22T10:00:00,facebook,paid_social,dec_whitening,IwAR1demoSamPatelA,,https://coastline-smile.example/offer/whitening
+c_1003,2026-12-28T18:50:00,google,cpc,brand_search,,Cj0demoSamPatel,https://coastline-smile.example/new-patient
+c_1004,2026-12-29T14:00:00,facebook,paid_social,new_patient_offer,IwAR1demoAnaRuiz,,https://coastline-smile.example/new-patient
+c_1005,2026-12-30T17:40:00,facebook,paid_social,new_patient_offer,IwAR1demoJoseAlvarez,,https://coastline-smile.example/new-patient
+c_1006,2026-12-19T09:00:00,newsletter,email,dec_news,,,https://coastline-smile.example/offer/whitening
+c_1007,2026-12-30T12:25:00,facebook,paid_social,dec_whitening,IwAR1demoDanaBrooks,,https://coastline-smile.example/offer/whitening
+c_1008,2026-12-29T08:50:00,google,organic,,,,https://coastline-smile.example/new-patient
